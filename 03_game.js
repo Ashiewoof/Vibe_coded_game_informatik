@@ -1,4 +1,3 @@
-
 /* =====================================================================
  *  KONFIGURATION & KONSTANTEN
  * ===================================================================== */
@@ -265,13 +264,20 @@ function addTopAccentStripe(scene) {
 
 
 /* =====================================================================
- *  SOUND-EFFEKTE (WebAudio, komplett synthetisch – keine Assets)
+ *  SOUND-EFFEKTE & HINTERGRUNDMUSIK
  * ===================================================================== */
 
 class SoundEffects {
     constructor() {
         this.audioContext = null;
         this.isMuted = false;
+        this.bgMusic = null;
+    }
+
+    /** Registriert das Phaser-Musikobjekt für die Hintergrundmusik */
+    setBackgroundMusic(phaserSound) {
+        this.bgMusic = phaserSound;
+        this.bgMusic.setMute(this.isMuted);
     }
 
     /** Erzeugt den AudioContext beim ersten Gebrauch (nach einer Nutzerinteraktion) */
@@ -386,9 +392,12 @@ class SoundEffects {
         this.playTone({ frequency: 900, endFrequency: 700, durationInSeconds: 0.06, waveType: "square", volume: 0.05 });
     }
 
-    /** Schaltet den Ton an/aus und gibt den neuen Zustand zurück */
+    /** Schaltet den Ton (Effekte + Hintergrundmusik) an/aus und gibt den neuen Zustand zurück */
     toggleMute() {
         this.isMuted = !this.isMuted;
+        if (this.bgMusic) {
+            this.bgMusic.setMute(this.isMuted);
+        }
         return this.isMuted;
     }
 }
@@ -405,7 +414,7 @@ window.addEventListener("keydown", (keyboardEvent) => {
 
 
 /* =====================================================================
- *  BOOT SCENE – erzeugt Texturen für Partikel
+ *  BOOT SCENE – lädt Audio & erzeugt Texturen für Partikel
  * ===================================================================== */
 
 class BootScene extends Phaser.Scene {
@@ -413,7 +422,28 @@ class BootScene extends Phaser.Scene {
         super("BootScene");
     }
 
+    preload() {
+        this.load.audio("bgm", "bgm.mp3");
+    }
+
     create() {
+        // Hintergrundmusik registrieren und nach Browser-Interaktion sicher starten
+        if (!this.sound.get("bgm")) {
+            const music = this.sound.add("bgm", {
+                loop: true,
+                volume: 0.35
+            });
+            soundEffects.setBackgroundMusic(music);
+
+            if (this.sound.locked) {
+                this.sound.once(Phaser.Sound.Events.UNLOCKED, () => {
+                    music.play();
+                });
+            } else {
+                music.play();
+            }
+        }
+
         const textureGraphics = this.make.graphics({ x: 0, y: 0 }, false);
 
         // Runder Partikel (Phasenwechsel, Explosionen)
@@ -1661,6 +1691,3 @@ const phaserGameConfig = {
 };
 
 const dualSurvivalGame = new Phaser.Game(phaserGameConfig);
-</script>
-</body>
-</html>
