@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dual Survival – Überlebe das duale Studium</title>
+<!-- Phaser 3 via CDN -->
+<script src="https://cdn.jsdelivr.net/npm/phaser@3.80.1/dist/phaser.min.js"></script>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #1E1E21;
+        overflow: hidden;
+    }
+
+    #game-container {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    canvas {
+        /* Verhindert Scrollen/Zoomen beim Wischen auf Touch-Geräten */
+        touch-action: none;
+    }
+</style>
+</head>
+<body>
+<div id="game-container"></div>
+
+<script>
+/* =====================================================================
+ *  DUAL SURVIVAL
+ *  Ein Karten-Entscheidungsspiel im Stil von "Reigns":
+ *  Überlebe als dual Studierender 6 Semester an der DHBW, indem du
+ *  Karten nach links oder rechts wischst und vier Lebensbereiche
+ *  (Energie, Noten, Betrieb, Sozialleben) im Gleichgewicht hältst.
+ * ===================================================================== */
+
+/* ---------------------------------------------------------------------
+ *  KARTENDATEN – THEORIEPHASE
+ *  Effekte: { energie, noten, betrieb, sozialleben }
+ *  Optionale Felder: leftFollowUpId / rightFollowUpId (Folgekarten)
+ * ------------------------------------------------------------------- */
+const THEORY_CARDS = [
+    {
+        personName: "Prof. Dr. Lambda",
+        personEmoji: "👨‍🏫",
+        phase: "theorie",
+        situationText: "„Wer die Rekursionsaufgabe an der Tafel löst, bekommt einen Bonuspunkt. Um Rekursion zu verstehen, muss man übrigens erst Rekursion verstehen.“",
+        leftAnswerText: "Ich tauche unter die Bank.",
+        leftEffects: { energie: 5, noten: -10, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Ich mach's! Basisfall zuerst!",
+        rightEffects: { energie: -10, noten: 10, betrieb: 0, sozialleben: 5 }
+    },
+    {
+        personName: "Kevin (Kommilitone)",
+        personEmoji: "🧑‍💻",
+        phase: "theorie",
+        situationText: "Kevin hat alle Altklausuren seit 2014. Er tauscht sie gegen dein komplettes Wochenende als Debugger für sein Krypto-Side-Project.",
+        leftAnswerText: "Nein danke, ich lerne ehrlich.",
+        leftEffects: { energie: -10, noten: 5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Deal. Wo ist der Stacktrace?",
+        rightEffects: { energie: -5, noten: 15, betrieb: 0, sozialleben: -10 }
+    },
+    {
+        personName: "Die Lerngruppe",
+        personEmoji: "👥",
+        phase: "theorie",
+        situationText: "Die Lerngruppe trifft sich Samstag um 8 Uhr in der Bibliothek. Ziel: endlich verstehen, was ein Kellerautomat eigentlich im Keller macht.",
+        leftAnswerText: "Samstag, 8 Uhr? Never.",
+        leftEffects: { energie: 10, noten: -10, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Ich bring Kaffee mit!",
+        rightEffects: { energie: -10, noten: 10, betrieb: 0, sozialleben: 5 }
+    },
+    {
+        personName: "Gerda (Mensa)",
+        personEmoji: "👩‍🍳",
+        phase: "theorie",
+        situationText: "Heute gibt's „Überraschungseintopf“. Gerda zwinkert dir zu: „Nachschlag ist heute umsonst, Schätzle.“",
+        leftAnswerText: "Ich geh mit den anderen zum Döner.",
+        leftEffects: { energie: 0, noten: -5, betrieb: 0, sozialleben: 10 },
+        rightAnswerText: "Nachschlag, bitte!",
+        rightEffects: { energie: 10, noten: -5, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Studiengangsleitung",
+        personEmoji: "📋",
+        phase: "theorie",
+        situationText: "Die Studiengangsleitung fragt, ob du Kurssprecher werden willst. „Ist kaum Arbeit“, sagt sie. Das sagen sie alle.",
+        leftAnswerText: "Ich bin leider sehr beschäftigt.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Klar, ich vertrete den Kurs!",
+        rightEffects: { energie: -10, noten: 0, betrieb: 0, sozialleben: 15 }
+    },
+    {
+        personName: "Prof. Dr. Byte",
+        personEmoji: "👩‍🏫",
+        phase: "theorie",
+        situationText: "Morgen ist die Klausur in Rechnerarchitektur. Prof. Byte erwähnt beiläufig: „Ich mag Fragen zu Pipelining. Sehr. Sehr, sehr.“",
+        leftAnswerText: "War bestimmt ironisch gemeint.",
+        leftEffects: { energie: 10, noten: -15, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Nachtschicht: Pipelining!",
+        rightEffects: { energie: -15, noten: 15, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Lea (Kommilitonin)",
+        personEmoji: "👩‍💻",
+        phase: "theorie",
+        situationText: "Lea will mit dir ins Team für das Software-Engineering-Projekt. Sie benutzt Tabs UND Spaces. Gemischt. In derselben Zeile.",
+        leftAnswerText: "Sorry, mein Team ist schon voll.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Ich nehme sie auf. Mit Linter.",
+        rightEffects: { energie: -10, noten: 0, betrieb: 0, sozialleben: 10 },
+        rightFollowUpId: "lea_force_push"
+    },
+    {
+        personName: "Die Lerngruppe",
+        personEmoji: "👥",
+        phase: "theorie",
+        situationText: "Die Lerngruppe wollte „nur kurz“ ein Lernplakat machen. Drei Stunden später diskutiert ihr wieder über Tabs vs. Spaces.",
+        leftAnswerText: "Ich gehe. Ich habe Prinzipien.",
+        leftEffects: { energie: 0, noten: 5, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Spaces! Ich sterbe auf diesem Hügel.",
+        rightEffects: { energie: -5, noten: -5, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        personName: "Gerda (Mensa)",
+        personEmoji: "👩‍🍳",
+        phase: "theorie",
+        situationText: "Das Kartenlesegerät ist kaputt. Gerda: „Bargeld oder du spülst zehn Minuten.“ Die Schlange hinter dir wird unruhig.",
+        leftAnswerText: "Ich spüle. Ehrliche Arbeit.",
+        leftEffects: { energie: -5, noten: 0, betrieb: 0, sozialleben: 10 },
+        rightAnswerText: "Kein Essen, ich lerne in der Pause.",
+        rightEffects: { energie: -10, noten: 5, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Prof. Dr. Lambda",
+        personEmoji: "👨‍🏫",
+        phase: "theorie",
+        situationText: "Du hast eine 4,0 in Mathe. Prof. Lambda bietet eine mündliche Nachprüfung an. Es könnte besser werden. Oder viel schlimmer.",
+        leftAnswerText: "Bestanden ist bestanden.",
+        leftEffects: { energie: 10, noten: -5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Mündliche Prüfung, let's go!",
+        rightEffects: { energie: -10, noten: 10, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Kevin (Kommilitone)",
+        personEmoji: "🧑‍💻",
+        phase: "theorie",
+        situationText: "Kevin lädt zur LAN-Party ein. Morgen ist die Mathe-Klausur. „Wir zocken nur eine Runde“, sagt er. Das hat er 2019 auch gesagt.",
+        leftAnswerText: "Ich bleibe beim Lernen.",
+        leftEffects: { energie: 0, noten: 10, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Eine Runde. Ehrenwort.",
+        rightEffects: { energie: -5, noten: -10, betrieb: 0, sozialleben: 15 },
+        rightFollowUpId: "kevin_lan_protokoll"
+    },
+    {
+        personName: "Studiengangsleitung",
+        personEmoji: "📋",
+        phase: "theorie",
+        situationText: "Erinnerung: Die Gliederung für den Praxisbericht muss bis Freitag rein. Du hast: einen Titel. Und der ist geklaut.",
+        leftAnswerText: "Ich bitte um Fristverlängerung.",
+        leftEffects: { energie: 5, noten: -10, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Wochenende opfern, Gliederung schreiben.",
+        rightEffects: { energie: -10, noten: 5, betrieb: 5, sozialleben: 0 }
+    },
+    {
+        personName: "Prof. Dr. Byte",
+        personEmoji: "👩‍🏫",
+        phase: "theorie",
+        situationText: "Der Beamer streikt. Prof. Byte schaut hilfesuchend in den Hörsaal: „Kann hier irgendwer HDMI?“",
+        leftAnswerText: "Nicht mein Beamer, nicht mein Problem.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Ich bin Informatiker. Ich kann HDMI.",
+        rightEffects: { energie: -10, noten: 10, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Die Lerngruppe",
+        personEmoji: "👥",
+        phase: "theorie",
+        situationText: "Jemand fragt im Kurs-Chat, ob die Klausur Open Book ist. 147 neue Nachrichten. Niemand weiß es. Alle haben Panik.",
+        leftAnswerText: "Gruppe stummschalten.",
+        leftEffects: { energie: 10, noten: 0, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Ich frag einfach den Prof.",
+        rightEffects: { energie: -5, noten: 5, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        personName: "Gerda (Mensa)",
+        personEmoji: "👩‍🍳",
+        phase: "theorie",
+        situationText: "Gerda findet, du siehst zu dünn aus für die Klausurenphase. Sie legt dir heimlich ein zweites Schnitzel auf den Teller.",
+        leftAnswerText: "Danke, ich muss fit bleiben für Mathe.",
+        leftEffects: { energie: 0, noten: 5, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Gerda, ich liebe dich.",
+        rightEffects: { energie: 10, noten: -5, betrieb: 0, sozialleben: 5 }
+    },
+    {
+        personName: "Prof. Dr. Lambda",
+        personEmoji: "👨‍🏫",
+        phase: "theorie",
+        situationText: "Datenbanken-Vorlesung. Prof. Lambda fragt: „Was passiert bei DROP TABLE studenten;?“ Der ganze Kurs schaut dich an.",
+        leftAnswerText: "„Wir werden alle exmatrikuliert?“",
+        leftEffects: { energie: 0, noten: -5, betrieb: 0, sozialleben: 10 },
+        rightAnswerText: "Korrekte Antwort mit Fachbegriffen.",
+        rightEffects: { energie: 0, noten: 10, betrieb: 0, sozialleben: -5 }
+    },
+    {
+        personName: "Lea (Kommilitonin)",
+        personEmoji: "👩‍💻",
+        phase: "theorie",
+        situationText: "Lea bietet dir eine Mitfahrgelegenheit zur DHBW an. Sie fährt allerdings um 6:30 los, weil sie „die Ruhe am Morgen“ liebt.",
+        leftAnswerText: "Ich nehm die Bahn. Mit Verspätung.",
+        leftEffects: { energie: 5, noten: -5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "6:30. Ich bin dabei. Irgendwie.",
+        rightEffects: { energie: -10, noten: 5, betrieb: 0, sozialleben: 5 }
+    },
+    {
+        personName: "Studiengangsleitung",
+        personEmoji: "📋",
+        phase: "theorie",
+        situationText: "Für den Studieninfotag werden Freiwillige gesucht. Du sollst Schüler*innen erzählen, wie entspannt das duale Studium ist.",
+        leftAnswerText: "Ich bin leider krank. Sehr krank.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Ich lüge mit einem Lächeln.",
+        rightEffects: { energie: -10, noten: 0, betrieb: 5, sozialleben: 5 }
+    },
+    {
+        personName: "Prof. Dr. Byte",
+        personEmoji: "👩‍🏫",
+        phase: "theorie",
+        situationText: "Klausureinsicht: Freitag, 16 Uhr. Dir fehlen genau 0,5 Punkte für die bessere Note.",
+        leftAnswerText: "Freitagnachmittag ist heilig.",
+        leftEffects: { energie: 0, noten: -5, betrieb: 0, sozialleben: 5 },
+        rightAnswerText: "Ich kämpfe um jeden halben Punkt!",
+        rightEffects: { energie: -5, noten: 10, betrieb: 0, sozialleben: -10 }
+    },
+    {
+        personName: "Die Lerngruppe",
+        personEmoji: "👥",
+        phase: "theorie",
+        situationText: "Die Lerngruppe teilt die Karteikarten für Mathe 2 auf. Du bekommst entweder „Integrale“ oder „Kaffee holen“.",
+        leftAnswerText: "Kaffee holen. Wichtigster Job.",
+        leftEffects: { energie: 0, noten: -10, betrieb: 0, sozialleben: 10 },
+        rightAnswerText: "Integrale. Gib her.",
+        rightEffects: { energie: -10, noten: 10, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Kevin (Kommilitone)",
+        personEmoji: "🧑‍💻",
+        phase: "theorie",
+        situationText: "Kevin lässt seine Hausarbeit von einer KI schreiben und bietet dir seinen „Prompt“ für 5 € an. Die KI zitiert gern Bücher, die es nicht gibt.",
+        leftAnswerText: "Nope, ich schreibe selbst.",
+        leftEffects: { energie: -10, noten: 5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Her damit!",
+        rightEffects: { energie: 10, noten: -10, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Gerda (Mensa)",
+        personEmoji: "👩‍🍳",
+        phase: "theorie",
+        situationText: "Gerda verrät dir: Um 13:45 gibt's alle Reste zum halben Preis. Dummerweise beginnt um 13:45 deine Statistik-Vorlesung.",
+        leftAnswerText: "Statistik geht vor.",
+        leftEffects: { energie: -5, noten: 5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Reste-Buffet! Statistisch klug.",
+        rightEffects: { energie: 10, noten: -10, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Prof. Dr. Lambda",
+        personEmoji: "👨‍🏫",
+        phase: "theorie",
+        situationText: "Prof. Lambda sucht eine Hilfskraft für sein Forschungsprojekt „Quanten-Blockchain-KI in der Cloud“. Bezahlung: Ruhm.",
+        leftAnswerText: "Buzzword-Bingo. Nein danke.",
+        leftEffects: { energie: 10, noten: -5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Für die Wissenschaft!",
+        rightEffects: { energie: -10, noten: 10, betrieb: -5, sozialleben: 0 },
+        rightFollowUpId: "lambda_promotion"
+    },
+    {
+        personName: "Studiengangsleitung",
+        personEmoji: "📋",
+        phase: "theorie",
+        situationText: "Dein Stundenplan wurde geändert. Mal wieder. Jetzt hast du montags um 7:30 Vorlesung, dafür freitags frei.",
+        leftAnswerText: "Ich beschwere mich im Kursrat.",
+        leftEffects: { energie: -5, noten: 0, betrieb: 0, sozialleben: 5 },
+        rightAnswerText: "Freitag frei? Ich nehme es!",
+        rightEffects: { energie: -10, noten: 0, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        personName: "Die Lerngruppe",
+        personEmoji: "👥",
+        phase: "theorie",
+        situationText: "Eure Lerngruppe hat einen Discord-Server. Er hat 14 Kanäle, 3 Bots, ein Meme-Archiv und null Lerninhalte.",
+        leftAnswerText: "Ich lerne lieber allein.",
+        leftEffects: { energie: 0, noten: 10, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Ich programmiere noch einen Bot.",
+        rightEffects: { energie: -5, noten: -5, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        personName: "Lea (Kommilitonin)",
+        personEmoji: "👩‍💻",
+        phase: "theorie",
+        situationText: "Lea hat Geburtstag, mitten in der Klausurenphase. Die Party ist heute Abend. Morgen schreibst du Theoretische Informatik.",
+        leftAnswerText: "Ich schick eine Sprachnachricht.",
+        leftEffects: { energie: 0, noten: 10, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Nur kurz hin. Wirklich nur kurz.",
+        rightEffects: { energie: -10, noten: -5, betrieb: 0, sozialleben: 15 }
+    },
+    {
+        personName: "Prof. Dr. Byte",
+        personEmoji: "👩‍🏫",
+        phase: "theorie",
+        situationText: "Prof. Byte ist 20 Minuten zu spät. Laut einer uralten DHBW-Legende darf man nach dem akademischen Viertel gehen.",
+        leftAnswerText: "Die Legende stimmt. Ich gehe.",
+        leftEffects: { energie: 10, noten: -10, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Ich warte loyal.",
+        rightEffects: { energie: 0, noten: 5, betrieb: 0, sozialleben: -5 }
+    }
+];
