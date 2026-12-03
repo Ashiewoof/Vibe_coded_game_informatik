@@ -33,6 +33,7 @@
 </main></div>
 <div class="overlay" id="overlay" hidden><section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></section></div>
 <div class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="announcer"></div>
+<audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
 <script>"use strict";
 const THEORY_CARDS = [
     {
@@ -1045,8 +1046,18 @@ function portrait(name){
 const $=id=>document.getElementById(id);
 const game=new SurvivalEngine();
 const storage={get(k,fallback){try{return window.localStorage.getItem(k)??fallback;}catch{return fallback;}},set(k,v){try{window.localStorage.setItem(k,String(v));return true;}catch{return false;}}};
-const preferences={sound:storage.get('dualSurvival.sound','off')==='on',reduced:storage.get('dualSurvival.motion','system')};
+const preferences={sound:storage.get('dualSurvival.sound','on')==='on',reduced:storage.get('dualSurvival.motion','system')};
 let screen='menu',busy=false,preview=null,modal=null,previousFocus=null,pointerState=null,audio=null,resultReadyAt=0;
+const bgm=$('bgm');
+if(bgm)bgm.volume=0.35;
+function syncMusic(){
+ if(!bgm)return;
+ if(preferences.sound){
+  if(bgm.paused)bgm.play().catch(()=>{});
+ }else{
+  bgm.pause();
+ }
+}
 const motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
 function reduced(){return preferences.reduced==='reduce'||(preferences.reduced==='system'&&motionQuery.matches);}
 function applyMotion(){document.documentElement.classList.toggle('reduced',reduced());}
@@ -1061,7 +1072,7 @@ function sound(kind){
  else{const osc=audio.createOscillator();osc.type='sine';osc.frequency.setValueAtTime(kind==='warning'?240:kind==='win'?520:340,t);osc.frequency.exponentialRampToValueAtTime(kind==='win'?780:kind==='warning'?180:220,t+.1);osc.connect(g);g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);osc.start(t);osc.stop(t+.17);}
  }catch{/* Sound must never interrupt a game. */}
 }
-function renderSound(){$('sound-icon').innerHTML=icon(preferences.sound?'sound':'mute');$('sound-label').textContent=preferences.sound?'Ton an':'Ton aus';$('sound-button').setAttribute('aria-pressed',String(preferences.sound));}
+function renderSound(){$('sound-icon').innerHTML=icon(preferences.sound?'sound':'mute');$('sound-label').textContent=preferences.sound?'Ton an':'Ton aus';$('sound-button').setAttribute('aria-pressed',String(preferences.sound));syncMusic();}
 function highscore(){const n=parseInt(storage.get(HIGHSCORE_STORAGE_KEY,'0'),10);return Number.isNaN(n)?0:n;}
 function saveScore(){if(game.completed>highscore()){const saved=storage.set(HIGHSCORE_STORAGE_KEY,game.completed);return {newRecord:true,saved};}return {newRecord:false,saved:true};}
 function announce(text){$('announcer').textContent=text;}
@@ -1117,7 +1128,7 @@ function commit(side){
 }
 function startGame(){
  if(busy||modal)return;
- sound('click');game.reset();initResources();showView('game');updateResources();updateStatus();setBusy(true);showTransition();
+ syncMusic();sound('click');game.reset();initResources();showView('game');updateResources();updateStatus();setBusy(true);showTransition();
 }
 function showTransition(completed){
  const theory=game.phase==='theorie';
@@ -1180,6 +1191,7 @@ cardEl.addEventListener('pointermove',e=>{
 function endPointer(e){const p=pointerState;if(!p||p.id!==e.pointerId)return;const should=p.drag&&Math.abs(p.dx)>=SWIPE_SETTINGS.commitDistance;pointerState=null;cardEl.classList.remove('dragging');if(cardEl.hasPointerCapture(e.pointerId))cardEl.releasePointerCapture(e.pointerId);if(should)commit(p.dx<0?'left':'right');else clearPreview();}
 cardEl.addEventListener('pointerup',endPointer);cardEl.addEventListener('pointercancel',()=>clearPreview());cardEl.addEventListener('lostpointercapture',()=>{if(pointerState)clearPreview();});
 document.addEventListener('pointerup',e=>{if(pointerState&&!pointerState.drag)clearPreview();});
+document.addEventListener('pointerdown',()=>syncMusic(),{once:true});
 document.addEventListener('keydown',e=>{
  if(e.repeat){if(['ArrowLeft','ArrowRight',' ','Enter'].includes(e.key))e.preventDefault();return;}
  if(modal){
