@@ -1,0 +1,14 @@
+| Aktion | SFX | Länge |
+|---|---|---|
+| **Neue Karte** | Eine Karte wird vom Stapel gezogen: kurzes Papierrascheln | 100–180 ms |
+| **Entscheidung bestätigen** | Papier gleitet über den Tisch, endet mit einem weichen „Tack“ | 150–250 ms |
+| **Antwort-Vorschau** | Sehr leises, trockenes Klicken – nur beim Wechsel der Seite | 30–60 ms |
+| **Menübutton** | Gedämpfter Tastendruck oder Kugelschreiber-Klick | 40–80 ms |
+| **Ressource wird kritisch** | Zwei leise, gedämpfte Klopfer | 200–350 ms |
+| **Folgekarte erscheint** | Papier wird aufgefaltet | 200–300 ms |
+| **Sonderkarte erscheint** | Ein kurzer metallischer „Ting“, wie eine kleine Tischglocke | 200–400 ms |
+| **Wechsel zur Theoriephase** | Buch wird aufgelegt, dazu ein kurzer Seitenumschlag | 400–700 ms |
+| **Wechsel zur Praxisphase** | Zwei Tastaturanschläge und ein sanftes Laptop-Klicken | 300–500 ms |
+| **Semester geschafft** | Stempel auf Papier mit einem kurzen, warmen Zweiklang | 400–700 ms |
+| **Game Over** | Mappe klappt zu, darunter ein tiefer, ausklingender Ton | 600–900 ms |
+| **Bachelor geschafft** | Drei warme aufsteigende Töne, anschließend ein Abschlussstempel | 1–1,5 s |
