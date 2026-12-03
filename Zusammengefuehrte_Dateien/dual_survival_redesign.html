@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#292825"><meta name="description" content="Sechs Semester zwischen Hörsaal und Büro. Ein offline spielbares Karten-Entscheidungsspiel."><title>Dual Survival — Zwischen Hörsaal und Büro</title><style>
+:root{color-scheme:light;--desk:#292825;--paper:#f2ebdd;--light:#fff9ee;--ink:#252724;--muted:#62645c;--rule:#cec5b4;--accent:#b63832;--danger:#9d2927;--stable:#52634b;--serif:Georgia,'Times New Roman',serif;--sans:'Segoe UI',Arial,sans-serif;--mono:'Courier New',monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.45;min-height:100svh}button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}button,input{touch-action:manipulation}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:5px}button:disabled{opacity:.65}svg{display:block}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.shell{position:relative;max-width:1040px;min-height:calc(100svh - 64px);margin:32px auto;padding:0 40px 24px;background:var(--paper);box-shadow:0 12px 40px #0003;border-radius:2px;overflow:hidden}.shell:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='.7' d='M0 0h180v180H0z'/%3E%3C/svg%3E")}.topbar{position:relative;display:flex;align-items:center;gap:16px;min-height:80px;border-bottom:1px solid var(--rule)}.brand{font-size:14px;font-weight:800;letter-spacing:.08em;display:flex;align-items:center;gap:10px}.brand-mark{width:23px;height:27px;position:relative;border:1.5px solid var(--accent);transform:rotate(-8deg)}.brand-mark:after{content:'';position:absolute;inset:3px -5px -4px 4px;border:1.5px solid var(--accent);background:var(--paper)}.header-status{font-family:var(--mono);font-size:12px;margin:auto;letter-spacing:.02em}.tools{display:flex;gap:5px;margin-left:auto}.tool{display:flex;align-items:center;gap:6px;border:0;background:transparent;padding:10px 8px;font-size:13px;min-height:44px}.tool svg{width:18px;height:18px}.tool:hover{background:#25272408}.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}.primary{background:var(--accent);color:var(--light);border:1px solid var(--accent);border-radius:4px;padding:14px 24px;min-height:48px;font-weight:650;transition:background .12s}.primary:hover{background:#992d28}.secondary{border:1px solid var(--rule);border-radius:4px;background:transparent;padding:13px 21px;min-height:48px}.secondary:hover{background:var(--light)}.text-button{border:0;background:none;text-decoration:underline;text-underline-offset:4px;padding:12px}.menu{display:grid;grid-template-columns:1.1fr 1fr;gap:35px;align-items:center;padding:65px 0 45px;min-height:610px}.menu h1{font-family:Impact,'Arial Narrow',var(--sans);font-stretch:condensed;font-weight:800;letter-spacing:-.045em;font-size:clamp(62px,7.4vw,92px);line-height:.95;margin:24px 0;color:var(--accent)}.menu h1 span{display:block}.menu .tagline{font-family:var(--serif);font-size:26px;line-height:1.35;max-width:350px;margin:24px 0 16px}.intro{color:var(--muted);font-size:16px;max-width:330px}.menu-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:28px}.record{font-size:13px;font-family:var(--mono);margin-top:27px;color:var(--muted)}.menu-art{position:relative;padding:12px 8px 25px}.sample{width:100%;max-width:340px;margin:auto;transform:rotate(3deg);background:var(--light);border:1px solid var(--rule);border-radius:6px;padding:22px;box-shadow:6px 9px 0 #25272412}.sample .portrait{height:190px}.sample .person{margin-top:12px}.sample blockquote{font:20px/1.4 var(--serif);margin:18px 0 0;border-top:1px solid var(--rule);padding-top:18px}.stamp{display:inline-block;font-family:var(--mono);font-size:11px;border:1.5px solid var(--accent);padding:3px 7px;letter-spacing:.08em;color:var(--accent)}.menu-note{font-family:var(--mono);font-size:11px;margin:20px auto 0;max-width:330px;color:var(--muted);text-align:right}.footnote{border-top:1px solid var(--rule);padding-top:17px;display:flex;justify-content:space-between;gap:12px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.resources{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;padding:23px 0 21px;border-bottom:1px solid var(--rule)}.resource{position:relative}.resource-top{display:flex;align-items:center;gap:8px;margin-bottom:10px}.resource-top svg{width:19px;height:19px}.resource-label{font-size:14px}.resource-value{font-family:var(--mono);font-size:16px;margin-left:auto}.track{height:9px;position:relative;background:var(--rule);border-radius:1px;overflow:hidden}.track:after{position:absolute;inset:0;content:'';background:linear-gradient(to right,transparent 14.5%,var(--paper) 14.5% 15.5%,transparent 15.5% 84.5%,var(--paper) 84.5% 85.5%,transparent 85.5%),repeating-linear-gradient(120deg,transparent 0 3px,#25272428 3px 4px);clip-path:polygon(0 0,15% 0,15% 100%,0 100%,0 0,85% 0,100% 0,100% 100%,85% 100%,85% 0)}.fill{height:100%;width:50%;background:var(--ink);transition:width .3s ease,background .15s}.resource.critical .fill{background:var(--danger)}.resource.critical .resource-value{color:var(--danger);font-weight:bold}.resource-hint{font-size:11px;min-height:17px;margin-top:5px;font-family:var(--mono);color:var(--muted)}.resource.critical .resource-hint{color:var(--danger)}.resource.affected .resource-label{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}.delta{position:absolute;right:0;top:50px;font:13px var(--mono);background:var(--paper);padding:0 3px;z-index:1}.delta.warn{color:var(--danger)}.game-meta{display:flex;justify-content:space-between;margin:17px 0;font:12px var(--mono);color:var(--muted)}.play-area{max-width:420px;margin:0 auto;padding:3px 12px 0}.card-stack{position:relative;margin-bottom:22px}.card-stack:before{content:'';position:absolute;inset:5px -4px -6px 5px;border:1px solid var(--rule);border-radius:6px;background:#e7dfcf;transform:rotate(1deg)}.card{position:relative;border:1px solid var(--rule);border-radius:6px;background:var(--light);padding:21px 24px 25px;min-height:400px;box-shadow:3px 5px 0 #25272412;touch-action:pan-y;user-select:none;will-change:transform;transition:transform .18s ease-out,opacity .18s}.card.dragging{transition:none}.card.entering{animation:enter .2s ease-out}.card.leaving-left{transform:translateX(-95vw) rotate(-8deg)!important;opacity:0}.card.leaving-right{transform:translateX(95vw) rotate(8deg)!important;opacity:0}.card-top{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:21px}.card-top .eyebrow{font-size:10px;letter-spacing:.08em}.portrait{height:132px;margin:8px 0 6px;display:flex;justify-content:center}.portrait svg{height:100%;width:auto;max-width:100%}.person{font-size:24px;line-height:1.15;margin:0;font-weight:650}.role{font-size:13px;color:var(--muted);margin:5px 0 16px}.situation{font-size:19px;line-height:1.4;margin:0;border-top:1px solid var(--rule);padding-top:17px;user-select:text}.context{font-size:12px;color:var(--accent);margin:0 0 12px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{position:relative;display:flex;align-items:center;gap:10px;min-height:66px;padding:12px 14px;border:1px solid #bcb39f;border-radius:4px;background:transparent;text-align:left;font-size:17px;line-height:1.3;transition:background .12s,border-color .12s}.answer .arrow{font-family:var(--mono);color:var(--accent);font-size:20px}.answer[data-side=right]{text-align:right;justify-content:space-between}.answer:hover,.answer.selected{background:var(--light);border-color:var(--accent)}.answer.selected{box-shadow:inset 0 0 0 1px var(--accent)}.answer:disabled{opacity:1}.interaction-hint{min-height:36px;text-align:center;color:var(--muted);font:11px/1.5 var(--mono);margin:13px 0 18px}.progress{display:flex;justify-content:center;gap:20px;margin:0 0 16px;list-style:none;padding:0}.semester{font:12px var(--mono);color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:6px}.semester.active{color:var(--accent);font-weight:bold}.phase-marks{display:flex;gap:3px}.phase-mark{width:12px;height:4px;background:var(--rule)}.phase-mark.done{background:var(--ink)}.phase-mark.current{background:var(--accent)}.game-foot{display:flex;justify-content:space-between;border-top:1px solid var(--rule);padding-top:12px;font:10px var(--mono);color:var(--muted)}
+.result{max-width:590px;padding:58px 0 45px;margin:auto;text-align:center}.result .result-art{height:105px;display:flex;justify-content:center;margin:0 0 26px;color:var(--accent)}.result .result-art svg{height:100%;width:150px}.result h1{font:normal clamp(32px,5vw,48px)/1.1 var(--serif);margin:18px 0}.result p{font-size:18px;line-height:1.5}.result-stats{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:15px 0;margin:30px 0;display:grid;grid-template-columns:1fr 1fr;gap:15px;text-align:left}.result-stats dt{font:11px var(--mono);color:var(--muted);margin-bottom:5px}.result-stats dd{margin:0;font-size:17px}.result-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.confetti{pointer-events:none;position:fixed;top:-20px;width:5px;height:12px;z-index:20;animation:fall 1.5s ease-in forwards}
+.overlay{position:fixed;inset:0;background:#292825b8;z-index:10;padding:24px;display:flex;align-items:center;justify-content:center;overflow:auto}.dialog{background:var(--paper);max-width:520px;width:100%;border:1px solid var(--rule);box-shadow:6px 10px 0 #0002;border-radius:5px;padding:32px;max-height:calc(100svh - 48px);overflow:auto}.dialog h2{font:normal 32px/1.15 var(--serif);margin:15px 0}.dialog p{font-size:17px}.dialog ol{padding-left:24px}.dialog li{padding:5px 0}.dialog .dialog-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}.dialog-note{font:12px/1.6 var(--mono);color:var(--muted);border-top:1px solid var(--rule);padding-top:16px}.setting{display:flex;align-items:center;gap:10px;padding:12px 0;font-size:15px}.setting input{width:20px;height:20px;accent-color:var(--accent)}.transition-heading{font:normal 44px var(--serif)!important}.transition-detail{color:var(--muted)}
+@keyframes enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@keyframes fall{to{transform:translateY(95svh) rotate(210deg);opacity:0}}.reduced *{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reduced .card{transform:none!important}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:900px) and (max-height:850px){.shell{margin:18px auto;min-height:calc(100svh - 36px)}.topbar{min-height:65px}.resources{padding:15px 0 12px}.card{min-height:350px;padding:16px 22px 20px}.portrait{height:100px}.game-meta{margin:12px 0}.interaction-hint{margin:10px 0;min-height:25px}.menu{min-height:540px;padding:40px 0}}
+@media(max-width:899px){.shell{margin:16px;min-height:calc(100svh - 32px);padding:0 24px 20px}.topbar{min-height:68px}.header-status{display:none}.menu{gap:22px;padding:45px 0;min-height:540px}.menu h1{font-size:70px}.resources{gap:18px}.resource-label{font-size:13px}}
+@media(max-width:599px){body{background:var(--paper)}.shell{margin:0;min-height:100svh;border-radius:0;padding:0 max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));box-shadow:none;overflow:clip}.topbar{padding-top:env(safe-area-inset-top);gap:5px}.brand{font-size:11px;letter-spacing:.055em;gap:8px}.brand-mark{width:17px;height:22px}.tools{gap:0}.tool{font-size:12px;padding:10px 6px}.tool svg{width:16px;height:16px}.menu{grid-template-columns:1fr;padding:30px 4px 24px;gap:30px}.menu h1{font-size:76px;margin:20px 0}.menu .tagline{font-size:25px;max-width:300px}.menu-art{padding:0 18px 10px}.sample{max-width:300px;padding:19px}.sample .portrait{height:125px}.sample blockquote{font-size:19px}.sample .person{font-size:22px}.menu-note{margin-top:16px;font-size:10px}.intro{max-width:100%}.footnote{font-size:10px}.resources{grid-template-columns:1fr 1fr;gap:12px 24px;padding:16px 0 12px}.resource-top{margin-bottom:7px}.resource-hint{min-height:15px;margin-top:3px}.delta{top:43px}.game-meta{margin:13px 0;font-size:11px}.play-area{padding:0 4px;max-width:420px}.card{padding:17px 20px 22px;min-height:0}.portrait{height:85px;margin:5px 0 8px}.person{font-size:23px}.role{margin-bottom:13px}.situation{font-size:18px;padding-top:14px;line-height:1.4}.card-stack{margin-bottom:18px}.answers{grid-template-columns:1fr;gap:8px}.answer{min-height:52px;font-size:17px;padding:12px 14px}.answer[data-side=right]{text-align:left}.answer[data-side=right] .answer-text{order:1}.answer[data-side=right] .arrow{order:0}.answer[data-side=right]{justify-content:flex-start}.interaction-hint{font-size:10px;margin:11px 0 14px;min-height:28px}.progress{gap:22px}.game-foot{font-size:9px;gap:10px}.dialog{padding:25px;max-height:calc(100svh - 32px)}.overlay{padding:16px}.result{padding:36px 4px}.result h1{font-size:35px}.result-stats{gap:17px}.result-actions{flex-direction:column}.primary,.secondary{min-height:48px}.result .result-art{height:80px}}
+</style></head>
+<body>
+<noscript><p style="background:#f2ebdd;color:#252724;padding:24px;margin:24px">Zum Spielen muss JavaScript im Browser aktiviert sein. Die Datei benötigt keine Internetverbindung.</p></noscript>
+<div class="shell" id="shell">
+<header class="topbar"><div class="brand"><span class="brand-mark" aria-hidden="true"></span>DUAL SURVIVAL</div><div class="header-status" id="header-status">HÖRSAAL / BÜRO</div><nav class="tools" aria-label="Einstellungen"><button class="tool" id="sound-button" aria-pressed="false"><span id="sound-icon" aria-hidden="true"></span><span id="sound-label">Ton aus</span></button><button class="tool" id="pause-button" hidden><span aria-hidden="true">Ⅱ</span> Pause</button><button class="tool" id="help-button">Hilfe</button></nav></header>
+<main>
+<section id="menu-view" aria-labelledby="menu-title">
+<div class="menu"><div><div class="eyebrow">Ein duales Informatikstudium · DHBW</div><h1 id="menu-title"><span>DUAL</span><span>SURVIVAL.</span></h1><p class="tagline">Sechs Semester.<br>Zwei Kalender.<br>Ein freier Abend.</p><p class="intro">Zwischen Klausur und Feierabend ist noch Platz für eine Entscheidung. Meistens.</p><div class="menu-actions"><button class="primary" id="start-button">Studium beginnen <span aria-hidden="true">↗</span></button><button class="text-button" id="menu-help">So funktioniert’s</button></div><p class="record" id="menu-record"></p></div>
+<div class="menu-art" aria-hidden="true"><div class="sample"><div class="card-top"><span class="eyebrow">Praxis · Büro</span><span class="stamp">17:00 UHR</span></div><div class="portrait" id="menu-portrait"></div><h2 class="person">Frau Klein</h2><p class="role">Teamleitung</p><blockquote>„Kannst du heute noch<br>kurz bleiben?“</blockquote></div><div class="menu-note">Dein Zug fährt um 17:26. ↗</div></div></div>
+<div class="footnote"><span>Ein Kartenspiel über den Studienalltag.</span><span>THEORIE + PRAXIS</span></div>
+</section>
+<section id="game-view" aria-label="Laufendes Studium" hidden>
+<div class="resources" id="resources" aria-label="Deine vier Lebensbereiche"></div><div class="game-meta"><span id="phase-label"></span><span id="card-count"></span></div>
+<div class="play-area"><div class="card-stack"><article class="card" id="card" aria-labelledby="person-name" aria-describedby="situation"><div class="card-top"><span class="eyebrow" id="card-location"></span><span id="card-kind"></span></div><div class="portrait" id="card-portrait" aria-hidden="true"></div><h2 class="person" id="person-name"></h2><p class="role" id="person-role"></p><p class="context" id="follow-context" hidden></p><p class="situation" id="situation"></p></article></div>
+<div class="answers" id="answers"><button class="answer" data-side="left" id="left-answer"><span class="arrow" aria-hidden="true">←</span><span class="answer-text" id="left-text"></span></button><button class="answer" data-side="right" id="right-answer"><span class="answer-text" id="right-text"></span><span class="arrow" aria-hidden="true">→</span></button></div>
+<p class="interaction-hint" id="interaction-hint">Antwort anklicken oder Karte ziehen.<br>← / → Vorschau · gleiche Taste oder Enter bestätigt.</p></div>
+<ol class="progress" id="progress" aria-label="Semesterfortschritt"></ol><div class="game-foot"><span>Beide Ränder sind riskant. Die Mitte hält dich im Studium.</span><span id="decision-count"></span></div>
+</section>
+<section id="result-view" class="result" hidden aria-labelledby="result-title"><div class="result-art" id="result-art" aria-hidden="true"></div><div class="eyebrow" id="result-eyebrow"></div><h1 id="result-title" tabindex="-1"></h1><p id="result-text"></p><dl class="result-stats" id="result-stats"></dl><p class="record" id="result-record"></p><div class="result-actions"><button class="primary" id="restart-button">Noch ein Versuch</button><button class="secondary" id="back-button">Zum Menü</button></div><p class="interaction-hint">Leertaste: Neustart · Escape: Menü</p></section>
+</main></div>
+<div class="overlay" id="overlay" hidden><section class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></section></div>
+<div class="sr-only" role="status" aria-live="polite" aria-atomic="true" id="announcer"></div>
+<script>"use strict";
+const THEORY_CARDS = [
+    {
+        personName: "Prof. Dr. Lambda",
+        personEmoji: "👨‍🏫",
+        phase: "theorie",
+        situationText: "„Wer die Rekursionsaufgabe an der Tafel löst, bekommt einen Bonuspunkt. Um Rekursion zu verstehen, muss man übrigens erst Rekursion verstehen.“",
+        leftAnswerText: "Ich tauche unter die Bank.",
+        leftEffects: { energie: 5, noten: -10, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Ich mach's! Basisfall zuerst!",
+        rightEffects: { energie: -10, noten: 10, betrieb: 0, sozialleben: 5 }
+    },
+    {
+        personName: "Kevin (Kommilitone)",
+        personEmoji: "🧑‍💻",
+        phase: "theorie",
+        situationText: "Kevin hat alle Altklausuren seit 2014. Er tauscht sie gegen dein komplettes Wochenende als Debugger für sein Krypto-Side-Project.",
+        leftAnswerText: "Nein danke, ich lerne ehrlich.",
+        leftEffects: { energie: -10, noten: 5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Deal. Wo ist der Stacktrace?",
+        rightEffects: { energie: -5, noten: 15, betrieb: 0, sozialleben: -10 }
+    },
+    {
+        personName: "Die Lerngruppe",
+        personEmoji: "👥",
+        phase: "theorie",
+        situationText: "Die Lerngruppe trifft sich Samstag um 8 Uhr in der Bibliothek. Ziel: endlich verstehen, was ein Kellerautomat eigentlich im Keller macht.",
+        leftAnswerText: "Samstag, 8 Uhr? Never.",
+        leftEffects: { energie: 10, noten: -10, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Ich bring Kaffee mit!",
+        rightEffects: { energie: -10, noten: 10, betrieb: 0, sozialleben: 5 }
+    },
+    {
+        personName: "Gerda (Mensa)",
+        personEmoji: "👩‍🍳",
+        phase: "theorie",
+        situationText: "Heute gibt's „Überraschungseintopf“. Gerda zwinkert dir zu: „Nachschlag ist heute umsonst, Schätzle.“",
+        leftAnswerText: "Ich geh mit den anderen zum Döner.",
+        leftEffects: { energie: 0, noten: -5, betrieb: 0, sozialleben: 10 },
+        rightAnswerText: "Nachschlag, bitte!",
+        rightEffects: { energie: 10, noten: -5, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Studiengangsleitung",
+        personEmoji: "📋",
+        phase: "theorie",
+        situationText: "Die Studiengangsleitung fragt, ob du Kurssprecher werden willst. „Ist kaum Arbeit“, sagt sie. Das sagen sie alle.",
+        leftAnswerText: "Ich bin leider sehr beschäftigt.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Klar, ich vertrete den Kurs!",
+        rightEffects: { energie: -10, noten: 0, betrieb: 0, sozialleben: 15 }
+    },
+    {
+        personName: "Prof. Dr. Byte",
+        personEmoji: "👩‍🏫",
+        phase: "theorie",
+        situationText: "Morgen ist die Klausur in Rechnerarchitektur. Prof. Byte erwähnt beiläufig: „Ich mag Fragen zu Pipelining. Sehr. Sehr, sehr.“",
+        leftAnswerText: "War bestimmt ironisch gemeint.",
+        leftEffects: { energie: 10, noten: -15, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Nachtschicht: Pipelining!",
+        rightEffects: { energie: -15, noten: 15, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Lea (Kommilitonin)",
+        personEmoji: "👩‍💻",
+        phase: "theorie",
+        situationText: "Lea will mit dir ins Team für das Software-Engineering-Projekt. Sie benutzt Tabs UND Spaces. Gemischt. In derselben Zeile.",
+        leftAnswerText: "Sorry, mein Team ist schon voll.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Ich nehme sie auf. Mit Linter.",
+        rightEffects: { energie: -10, noten: 0, betrieb: 0, sozialleben: 10 },
+        rightFollowUpId: "lea_force_push"
+    },
+    {
+        personName: "Die Lerngruppe",
+        personEmoji: "👥",
+        phase: "theorie",
+        situationText: "Die Lerngruppe wollte „nur kurz“ ein Lernplakat machen. Drei Stunden später diskutiert ihr wieder über Tabs vs. Spaces.",
+        leftAnswerText: "Ich gehe. Ich habe Prinzipien.",
+        leftEffects: { energie: 0, noten: 5, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Spaces! Ich sterbe auf diesem Hügel.",
+        rightEffects: { energie: -5, noten: -5, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        personName: "Gerda (Mensa)",
+        personEmoji: "👩‍🍳",
+        phase: "theorie",
+        situationText: "Das Kartenlesegerät ist kaputt. Gerda: „Bargeld oder du spülst zehn Minuten.“ Die Schlange hinter dir wird unruhig.",
+        leftAnswerText: "Ich spüle. Ehrliche Arbeit.",
+        leftEffects: { energie: -5, noten: 0, betrieb: 0, sozialleben: 10 },
+        rightAnswerText: "Kein Essen, ich lerne in der Pause.",
+        rightEffects: { energie: -10, noten: 5, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Prof. Dr. Lambda",
+        personEmoji: "👨‍🏫",
+        phase: "theorie",
+        situationText: "Du hast eine 4,0 in Mathe. Prof. Lambda bietet eine mündliche Nachprüfung an. Es könnte besser werden. Oder viel schlimmer.",
+        leftAnswerText: "Bestanden ist bestanden.",
+        leftEffects: { energie: 10, noten: -5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Mündliche Prüfung, let's go!",
+        rightEffects: { energie: -10, noten: 10, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Kevin (Kommilitone)",
+        personEmoji: "🧑‍💻",
+        phase: "theorie",
+        situationText: "Kevin lädt zur LAN-Party ein. Morgen ist die Mathe-Klausur. „Wir zocken nur eine Runde“, sagt er. Das hat er 2019 auch gesagt.",
+        leftAnswerText: "Ich bleibe beim Lernen.",
+        leftEffects: { energie: 0, noten: 10, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Eine Runde. Ehrenwort.",
+        rightEffects: { energie: -5, noten: -10, betrieb: 0, sozialleben: 15 },
+        rightFollowUpId: "kevin_lan_protokoll"
+    },
+    {
+        personName: "Studiengangsleitung",
+        personEmoji: "📋",
+        phase: "theorie",
+        situationText: "Erinnerung: Die Gliederung für den Praxisbericht muss bis Freitag rein. Du hast: einen Titel. Und der ist geklaut.",
+        leftAnswerText: "Ich bitte um Fristverlängerung.",
+        leftEffects: { energie: 5, noten: -10, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Wochenende opfern, Gliederung schreiben.",
+        rightEffects: { energie: -10, noten: 5, betrieb: 5, sozialleben: 0 }
+    },
+    {
+        personName: "Prof. Dr. Byte",
+        personEmoji: "👩‍🏫",
+        phase: "theorie",
+        situationText: "Der Beamer streikt. Prof. Byte schaut hilfesuchend in den Hörsaal: „Kann hier irgendwer HDMI?“",
+        leftAnswerText: "Nicht mein Beamer, nicht mein Problem.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Ich bin Informatiker. Ich kann HDMI.",
+        rightEffects: { energie: -10, noten: 10, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Die Lerngruppe",
+        personEmoji: "👥",
+        phase: "theorie",
+        situationText: "Jemand fragt im Kurs-Chat, ob die Klausur Open Book ist. 147 neue Nachrichten. Niemand weiß es. Alle haben Panik.",
+        leftAnswerText: "Gruppe stummschalten.",
+        leftEffects: { energie: 10, noten: 0, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Ich frag einfach den Prof.",
+        rightEffects: { energie: -5, noten: 5, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        personName: "Gerda (Mensa)",
+        personEmoji: "👩‍🍳",
+        phase: "theorie",
+        situationText: "Gerda findet, du siehst zu dünn aus für die Klausurenphase. Sie legt dir heimlich ein zweites Schnitzel auf den Teller.",
+        leftAnswerText: "Danke, ich muss fit bleiben für Mathe.",
+        leftEffects: { energie: 0, noten: 5, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Gerda, ich liebe dich.",
+        rightEffects: { energie: 10, noten: -5, betrieb: 0, sozialleben: 5 }
+    },
+    {
+        personName: "Prof. Dr. Lambda",
+        personEmoji: "👨‍🏫",
+        phase: "theorie",
+        situationText: "Datenbanken-Vorlesung. Prof. Lambda fragt: „Was passiert bei DROP TABLE studenten;?“ Der ganze Kurs schaut dich an.",
+        leftAnswerText: "„Wir werden alle exmatrikuliert?“",
+        leftEffects: { energie: 0, noten: -5, betrieb: 0, sozialleben: 10 },
+        rightAnswerText: "Korrekte Antwort mit Fachbegriffen.",
+        rightEffects: { energie: 0, noten: 10, betrieb: 0, sozialleben: -5 }
+    },
+    {
+        personName: "Lea (Kommilitonin)",
+        personEmoji: "👩‍💻",
+        phase: "theorie",
+        situationText: "Lea bietet dir eine Mitfahrgelegenheit zur DHBW an. Sie fährt allerdings um 6:30 los, weil sie „die Ruhe am Morgen“ liebt.",
+        leftAnswerText: "Ich nehm die Bahn. Mit Verspätung.",
+        leftEffects: { energie: 5, noten: -5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "6:30. Ich bin dabei. Irgendwie.",
+        rightEffects: { energie: -10, noten: 5, betrieb: 0, sozialleben: 5 }
+    },
+    {
+        personName: "Studiengangsleitung",
+        personEmoji: "📋",
+        phase: "theorie",
+        situationText: "Für den Studieninfotag werden Freiwillige gesucht. Du sollst Schüler*innen erzählen, wie entspannt das duale Studium ist.",
+        leftAnswerText: "Ich bin leider krank. Sehr krank.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Ich lüge mit einem Lächeln.",
+        rightEffects: { energie: -10, noten: 0, betrieb: 5, sozialleben: 5 }
+    },
+    {
+        personName: "Prof. Dr. Byte",
+        personEmoji: "👩‍🏫",
+        phase: "theorie",
+        situationText: "Klausureinsicht: Freitag, 16 Uhr. Dir fehlen genau 0,5 Punkte für die bessere Note.",
+        leftAnswerText: "Freitagnachmittag ist heilig.",
+        leftEffects: { energie: 0, noten: -5, betrieb: 0, sozialleben: 5 },
+        rightAnswerText: "Ich kämpfe um jeden halben Punkt!",
+        rightEffects: { energie: -5, noten: 10, betrieb: 0, sozialleben: -10 }
+    },
+    {
+        personName: "Die Lerngruppe",
+        personEmoji: "👥",
+        phase: "theorie",
+        situationText: "Die Lerngruppe teilt die Karteikarten für Mathe 2 auf. Du bekommst entweder „Integrale“ oder „Kaffee holen“.",
+        leftAnswerText: "Kaffee holen. Wichtigster Job.",
+        leftEffects: { energie: 0, noten: -10, betrieb: 0, sozialleben: 10 },
+        rightAnswerText: "Integrale. Gib her.",
+        rightEffects: { energie: -10, noten: 10, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Kevin (Kommilitone)",
+        personEmoji: "🧑‍💻",
+        phase: "theorie",
+        situationText: "Kevin lässt seine Hausarbeit von einer KI schreiben und bietet dir seinen „Prompt“ für 5 € an. Die KI zitiert gern Bücher, die es nicht gibt.",
+        leftAnswerText: "Nope, ich schreibe selbst.",
+        leftEffects: { energie: -10, noten: 5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Her damit!",
+        rightEffects: { energie: 10, noten: -10, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Gerda (Mensa)",
+        personEmoji: "👩‍🍳",
+        phase: "theorie",
+        situationText: "Gerda verrät dir: Um 13:45 gibt's alle Reste zum halben Preis. Dummerweise beginnt um 13:45 deine Statistik-Vorlesung.",
+        leftAnswerText: "Statistik geht vor.",
+        leftEffects: { energie: -5, noten: 5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Reste-Buffet! Statistisch klug.",
+        rightEffects: { energie: 10, noten: -10, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Prof. Dr. Lambda",
+        personEmoji: "👨‍🏫",
+        phase: "theorie",
+        situationText: "Prof. Lambda sucht eine Hilfskraft für sein Forschungsprojekt „Quanten-Blockchain-KI in der Cloud“. Bezahlung: Ruhm.",
+        leftAnswerText: "Buzzword-Bingo. Nein danke.",
+        leftEffects: { energie: 10, noten: -5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Für die Wissenschaft!",
+        rightEffects: { energie: -10, noten: 10, betrieb: -5, sozialleben: 0 },
+        rightFollowUpId: "lambda_promotion"
+    },
+    {
+        personName: "Studiengangsleitung",
+        personEmoji: "📋",
+        phase: "theorie",
+        situationText: "Dein Stundenplan wurde geändert. Mal wieder. Jetzt hast du montags um 7:30 Vorlesung, dafür freitags frei.",
+        leftAnswerText: "Ich beschwere mich im Kursrat.",
+        leftEffects: { energie: -5, noten: 0, betrieb: 0, sozialleben: 5 },
+        rightAnswerText: "Freitag frei? Ich nehme es!",
+        rightEffects: { energie: -10, noten: 0, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        personName: "Die Lerngruppe",
+        personEmoji: "👥",
+        phase: "theorie",
+        situationText: "Eure Lerngruppe hat einen Discord-Server. Er hat 14 Kanäle, 3 Bots, ein Meme-Archiv und null Lerninhalte.",
+        leftAnswerText: "Ich lerne lieber allein.",
+        leftEffects: { energie: 0, noten: 10, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Ich programmiere noch einen Bot.",
+        rightEffects: { energie: -5, noten: -5, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        personName: "Lea (Kommilitonin)",
+        personEmoji: "👩‍💻",
+        phase: "theorie",
+        situationText: "Lea hat Geburtstag, mitten in der Klausurenphase. Die Party ist heute Abend. Morgen schreibst du Theoretische Informatik.",
+        leftAnswerText: "Ich schick eine Sprachnachricht.",
+        leftEffects: { energie: 0, noten: 10, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Nur kurz hin. Wirklich nur kurz.",
+        rightEffects: { energie: -10, noten: -5, betrieb: 0, sozialleben: 15 }
+    },
+    {
+        personName: "Prof. Dr. Byte",
+        personEmoji: "👩‍🏫",
+        phase: "theorie",
+        situationText: "Prof. Byte ist 20 Minuten zu spät. Laut einer uralten DHBW-Legende darf man nach dem akademischen Viertel gehen.",
+        leftAnswerText: "Die Legende stimmt. Ich gehe.",
+        leftEffects: { energie: 10, noten: -10, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Ich warte loyal.",
+        rightEffects: { energie: 0, noten: 5, betrieb: 0, sozialleben: -5 }
+    }
+];
+
+
+/* ---------------------------------------------------------------------
+ *  KARTENDATEN – PRAXISPHASE
+ * ------------------------------------------------------------------- */
+const PRACTICE_CARDS = [
+    {
+        personName: "Herr Schmitt (Betreuer)",
+        personEmoji: "👨‍💼",
+        phase: "praxis",
+        situationText: "Dein Betreuer fragt, ob du mit dem Praxisbericht schon angefangen hast. Du hast ein leeres Dokument namens „final_final_v2.docx“.",
+        leftAnswerText: "Ehrlich sein: Nein.",
+        leftEffects: { energie: 0, noten: 5, betrieb: -5, sozialleben: 0 },
+        rightAnswerText: "„Läuft super!“",
+        rightEffects: { energie: 0, noten: -10, betrieb: 5, sozialleben: 0 }
+    },
+    {
+        personName: "Frau Klein (Teamleitung)",
+        personEmoji: "👩‍💼",
+        phase: "praxis",
+        situationText: "Die Teamleitung braucht jemanden, der Freitagabend das Release begleitet. „Ist bestimmt in zehn Minuten durch.“",
+        leftAnswerText: "Freitagabend ist mein Ruhetag.",
+        leftEffects: { energie: 0, noten: 0, betrieb: -10, sozialleben: 10 },
+        rightAnswerText: "Klar! Was soll schon schiefgehen?",
+        rightEffects: { energie: -10, noten: 0, betrieb: 10, sozialleben: -5 },
+        rightFollowUpId: "friday_release_disaster"
+    },
+    {
+        personName: "Jens (Kollege)",
+        personEmoji: "🧔",
+        phase: "praxis",
+        situationText: "Jens hat einen Merge-Konflikt über 400 Zeilen. Er fragt, ob du „mal kurz drüberschauen“ kannst.",
+        leftAnswerText: "Kurz? Nein. Sorry.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Ich helfe. Zeile für Zeile.",
+        rightEffects: { energie: -15, noten: 0, betrieb: 10, sozialleben: 5 }
+    },
+    {
+        personName: "Tim (Praktikant)",
+        personEmoji: "🧒",
+        phase: "praxis",
+        situationText: "Schülerpraktikant Tim fragt, was eigentlich ein „Bug“ ist. Er hat Zeit. Sehr viel Zeit.",
+        leftAnswerText: "Ich schicke ihn Kaffee holen.",
+        leftEffects: { energie: 5, noten: 0, betrieb: -5, sozialleben: 0 },
+        rightAnswerText: "Ich erkläre es ihm ausführlich.",
+        rightEffects: { energie: -10, noten: 0, betrieb: 5, sozialleben: 5 }
+    },
+    {
+        personName: "Ralf (IT-Support)",
+        personEmoji: "🧑‍🔧",
+        phase: "praxis",
+        situationText: "Dein Laptop braucht ein Update. Ralf vom IT-Support: „Dauert nur vier Stunden. Mit Glück.“",
+        leftAnswerText: "„Später erinnern“. Für immer.",
+        leftEffects: { energie: 5, noten: 0, betrieb: -10, sozialleben: 0 },
+        rightAnswerText: "Okay, dann schreibe ich am Praxisbericht.",
+        rightEffects: { energie: 0, noten: 10, betrieb: -5, sozialleben: 0 }
+    },
+    {
+        personName: "Herr Schmitt (Betreuer)",
+        personEmoji: "👨‍💼",
+        phase: "praxis",
+        situationText: "Dein Betreuer will, dass du im Abteilungsmeeting dein Projekt vorstellst. In 20 Minuten. Auf Englisch.",
+        leftAnswerText: "Ich habe leider Halsschmerzen.",
+        leftEffects: { energie: 5, noten: 0, betrieb: -10, sozialleben: 0 },
+        rightAnswerText: "„Let me share my screen!“",
+        rightEffects: { energie: -10, noten: 0, betrieb: 15, sozialleben: 0 }
+    },
+    {
+        personName: "Frau Klein (Teamleitung)",
+        personEmoji: "👩‍💼",
+        phase: "praxis",
+        situationText: "Die Teamleitung führt Scrum ein. Mit einem Daily um 8:00 Uhr. Täglich. Daher der Name.",
+        leftAnswerText: "Kann man das Daily async machen?",
+        leftEffects: { energie: 10, noten: 0, betrieb: -5, sozialleben: 0 },
+        rightAnswerText: "Ich werde Scrum Master!",
+        rightEffects: { energie: -10, noten: 0, betrieb: 10, sozialleben: 0 }
+    },
+    {
+        personName: "Jens (Kollege)",
+        personEmoji: "🧔",
+        phase: "praxis",
+        situationText: "Jens lädt das Team zum Feierabendbier ein. Morgen um 9 Uhr ist das Code-Review deines Pull Requests.",
+        leftAnswerText: "Ich bereite lieber den PR vor.",
+        leftEffects: { energie: 0, noten: 0, betrieb: 5, sozialleben: -10 },
+        rightAnswerText: "Ein Bier. Höchstens zwei.",
+        rightEffects: { energie: -10, noten: 0, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        personName: "Tim (Praktikant)",
+        personEmoji: "🧒",
+        phase: "praxis",
+        situationText: "Tim hat versehentlich „rm -rf /“ auf dem Testserver ausgeführt. Er schaut dich mit großen, feuchten Augen an.",
+        leftAnswerText: "Ich melde es der Teamleitung.",
+        leftEffects: { energie: 0, noten: 0, betrieb: 5, sozialleben: -10 },
+        rightAnswerText: "Wir fixen das heimlich zusammen.",
+        rightEffects: { energie: -10, noten: 0, betrieb: -5, sozialleben: 10 },
+        rightFollowUpId: "tim_production_optimizer"
+    },
+    {
+        personName: "Ralf (IT-Support)",
+        personEmoji: "🧑‍🔧",
+        phase: "praxis",
+        situationText: "Ralf plant eine Phishing-Simulation. Du sollst deinen Kolleg*innen täuschend echte Fake-Mails schicken.",
+        leftAnswerText: "Nein, ich will Freunde behalten.",
+        leftEffects: { energie: 0, noten: 0, betrieb: -5, sozialleben: 5 },
+        rightAnswerText: "Muahaha. Ja!",
+        rightEffects: { energie: 0, noten: 0, betrieb: 10, sozialleben: -10 }
+    },
+    {
+        personName: "Herr Schmitt (Betreuer)",
+        personEmoji: "👨‍💼",
+        phase: "praxis",
+        situationText: "Du sollst eine 15 Jahre alte Java-Anwendung dokumentieren. Der einzige Kommentar im Code lautet: „// hier passiert Magie“.",
+        leftAnswerText: "Ich frage nach einem anderen Thema.",
+        leftEffects: { energie: 5, noten: 0, betrieb: -10, sozialleben: 0 },
+        rightAnswerText: "Ich tauche ins Legacy ein.",
+        rightEffects: { energie: -10, noten: 5, betrieb: 10, sozialleben: 0 }
+    },
+    {
+        personName: "Frau Klein (Teamleitung)",
+        personEmoji: "👩‍💼",
+        phase: "praxis",
+        situationText: "Die Teamleitung lobt deinen Code vor allen. Jetzt sollst du das komplette Login-System neu bauen. Bis nächste Woche.",
+        leftAnswerText: "Realistisch: in drei Wochen.",
+        leftEffects: { energie: 10, noten: 0, betrieb: -5, sozialleben: 0 },
+        rightAnswerText: "Challenge accepted.",
+        rightEffects: { energie: -15, noten: 0, betrieb: 15, sozialleben: -5 }
+    },
+    {
+        personName: "Jens (Kollege)",
+        personEmoji: "🧔",
+        phase: "praxis",
+        situationText: "Jens fragt, ob du seine Rufbereitschaft am Wochenende übernimmst. Dafür schuldet er dir was. Diesmal wirklich.",
+        leftAnswerText: "Nein, ich brauche Schlaf.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Klar, Kollege!",
+        rightEffects: { energie: -10, noten: 0, betrieb: 5, sozialleben: 10 }
+    },
+    {
+        personName: "Tim (Praktikant)",
+        personEmoji: "🧒",
+        phase: "praxis",
+        situationText: "Tim hat ein Skript geschrieben, das deine Excel-Arbeit automatisiert. Ohne Tests. Alle Variablen heißen a, b, c und d.",
+        leftAnswerText: "Ich bleibe bei Excel.",
+        leftEffects: { energie: -10, noten: 0, betrieb: 5, sozialleben: 0 },
+        rightAnswerText: "Ab in Produktion damit!",
+        rightEffects: { energie: 10, noten: 0, betrieb: -10, sozialleben: 0 }
+    },
+    {
+        personName: "Ralf (IT-Support)",
+        personEmoji: "🧑‍🔧",
+        phase: "praxis",
+        situationText: "Das WLAN im Büro ist ausgefallen. Ralf fragt: „Habt ihr's schon mal mit Aus- und Einschalten probiert?“",
+        leftAnswerText: "Ich geh ins Homeoffice.",
+        leftEffects: { energie: 10, noten: 0, betrieb: -5, sozialleben: -5 },
+        rightAnswerText: "Networking an der Kaffeemaschine!",
+        rightEffects: { energie: -5, noten: 0, betrieb: 5, sozialleben: 10 }
+    },
+    {
+        personName: "Herr Schmitt (Betreuer)",
+        personEmoji: "👨‍💼",
+        phase: "praxis",
+        situationText: "Dein Betreuer findet dein Projektarbeits-Thema „etwas ambitioniert“. Dein Plan: ein eigenes Betriebssystem in Rust.",
+        leftAnswerText: "Rust OS or bust!",
+        leftEffects: { energie: -15, noten: 10, betrieb: -5, sozialleben: 0 },
+        rightAnswerText: "Okay, dann eben eine To-do-App.",
+        rightEffects: { energie: 10, noten: -5, betrieb: 5, sozialleben: 0 }
+    },
+    {
+        personName: "Frau Klein (Teamleitung)",
+        personEmoji: "👩‍💼",
+        phase: "praxis",
+        situationText: "Teamevent: Escape Room. Am Samstag. Freiwillig. Also so richtig freiwillig, sagt die Teamleitung und lächelt starr.",
+        leftAnswerText: "Ich habe Samstag „Familie“.",
+        leftEffects: { energie: 10, noten: 0, betrieb: -10, sozialleben: 0 },
+        rightAnswerText: "Ich knacke jedes Rätsel!",
+        rightEffects: { energie: -10, noten: 0, betrieb: 5, sozialleben: 10 }
+    },
+    {
+        personName: "Jens (Kollege)",
+        personEmoji: "🧔",
+        phase: "praxis",
+        situationText: "Jens fragt in jedem Code-Review, warum deine Variable nur „d“ heißt. Seit drei Wochen. Er hat jetzt eine Vorlage dafür.",
+        leftAnswerText: "„d“ steht für „Daten“. Reicht.",
+        leftEffects: { energie: 5, noten: 0, betrieb: -10, sozialleben: 0 },
+        rightAnswerText: "Ich refaktoriere: durchschnittsLatenzInMs.",
+        rightEffects: { energie: -10, noten: 0, betrieb: 10, sozialleben: 0 }
+    },
+    {
+        personName: "Tim (Praktikant)",
+        personEmoji: "🧒",
+        phase: "praxis",
+        situationText: "Tim will mit in die Mittagspause. Er redet ausschließlich über Redstone-Schaltungen in Minecraft.",
+        leftAnswerText: "Heute esse ich am Schreibtisch.",
+        leftEffects: { energie: -5, noten: 0, betrieb: 5, sozialleben: 0 },
+        rightAnswerText: "Erzähl mir von deinem Redstone-PC!",
+        rightEffects: { energie: 0, noten: 0, betrieb: -5, sozialleben: 10 }
+    },
+    {
+        personName: "Ralf (IT-Support)",
+        personEmoji: "🧑‍🔧",
+        phase: "praxis",
+        situationText: "Ralf hat bemerkt, dass du dir selbst Admin-Rechte gegeben hast. „Wir müssen reden“, sagt er und schließt die Tür.",
+        leftAnswerText: "Ich gestehe alles.",
+        leftEffects: { energie: 0, noten: 0, betrieb: -5, sozialleben: 5 },
+        rightAnswerText: "Ich zeige ihm die 3 Bugs, die ich so gefixt hab.",
+        rightEffects: { energie: -10, noten: 0, betrieb: 10, sozialleben: 0 }
+    },
+    {
+        personName: "Herr Schmitt (Betreuer)",
+        personEmoji: "👨‍💼",
+        phase: "praxis",
+        situationText: "Dein Betreuer muss den Praxisbericht unterschreiben. Er ist ab morgen drei Wochen auf Mallorca.",
+        leftAnswerText: "Ich schick's ihm per Mail hinterher.",
+        leftEffects: { energie: 5, noten: -10, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Ich renne sofort mit dem Ausdruck hin!",
+        rightEffects: { energie: -10, noten: 10, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        personName: "Frau Klein (Teamleitung)",
+        personEmoji: "👩‍💼",
+        phase: "praxis",
+        situationText: "Die Teamleitung fragt, ob du nach dem Studium übernommen werden willst. Du hast noch nicht mal deinen Bachelor.",
+        leftAnswerText: "Ich halte mir alles offen.",
+        leftEffects: { energie: 5, noten: 0, betrieb: -10, sozialleben: 0 },
+        rightAnswerText: "Ja! Wo unterschreibe ich?",
+        rightEffects: { energie: -5, noten: 0, betrieb: 15, sozialleben: -5 }
+    },
+    {
+        personName: "Jens (Kollege)",
+        personEmoji: "🧔",
+        phase: "praxis",
+        situationText: "Jens hat Kuchen mitgebracht – für „den, der heute den Build repariert“. Die Pipeline ist seit Montag rot.",
+        leftAnswerText: "Der Kuchen ist eine Lüge.",
+        leftEffects: { energie: 5, noten: 0, betrieb: -5, sozialleben: 0 },
+        rightAnswerText: "Für Kuchen fixe ich alles!",
+        rightEffects: { energie: -10, noten: 0, betrieb: 10, sozialleben: 5 }
+    },
+    {
+        personName: "Tim (Praktikant)",
+        personEmoji: "🧒",
+        phase: "praxis",
+        situationText: "Tim hat gehört, dass du „dual“ studierst. Er fragt, ob du dann auch doppelt so viel verdienst.",
+        leftAnswerText: "Ich erkläre ihm geduldig das System.",
+        leftEffects: { energie: -10, noten: 0, betrieb: 0, sozialleben: 10 },
+        rightAnswerText: "Ich lache hysterisch und gehe.",
+        rightEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -10 }
+    },
+    {
+        personName: "Ralf (IT-Support)",
+        personEmoji: "🧑‍🔧",
+        phase: "praxis",
+        situationText: "Ralf braucht Hilfe beim Umzug der Server in den neuen Raum. 200 Kilo Eisen, kein Aufzug, drei Stockwerke.",
+        leftAnswerText: "Ich hab Rücken. Seit gerade eben.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Ich trage mit!",
+        rightEffects: { energie: -15, noten: 0, betrieb: 5, sozialleben: 10 }
+    },
+    {
+        personName: "Herr Schmitt (Betreuer)",
+        personEmoji: "👨‍💼",
+        phase: "praxis",
+        situationText: "Feedbackgespräch. Dein Betreuer: „Du bist sehr fleißig. Aber du solltest auch mal Pausen machen.“",
+        leftAnswerText: "Pausen sind für Leute ohne Deadline.",
+        leftEffects: { energie: -10, noten: 0, betrieb: 5, sozialleben: 0 },
+        rightAnswerText: "Okay, ich nehme mir Freitag frei.",
+        rightEffects: { energie: 10, noten: 0, betrieb: -5, sozialleben: 5 }
+    },
+    {
+        personName: "Frau Klein (Teamleitung)",
+        personEmoji: "👩‍💼",
+        phase: "praxis",
+        situationText: "Du sollst einen Workshop mit einem Kunden moderieren. Der Kunde möchte „irgendwas mit KI. Und Blockchain. Bis Q2.“",
+        leftAnswerText: "Ich sitze hinten und protokolliere.",
+        leftEffects: { energie: 5, noten: 0, betrieb: -5, sozialleben: 0 },
+        rightAnswerText: "Ich moderiere! Post-its für alle!",
+        rightEffects: { energie: -10, noten: 0, betrieb: 10, sozialleben: 5 }
+    }
+];
+
+/* ---------------------------------------------------------------------
+ *  KARTENDATEN – BEIDE PHASEN (Privatleben)
+ * ------------------------------------------------------------------- */
+const BOTH_PHASES_CARDS = [
+    {
+        personName: "Ben (Mitbewohner)",
+        personEmoji: "🛋️",
+        phase: "beide",
+        situationText: "Ben hat seit drei Wochen nicht gespült. Der Geschirrturm in der Spüle hat inzwischen ein eigenes Ökosystem.",
+        leftAnswerText: "Ich spüle. Mal wieder.",
+        leftEffects: { energie: -10, noten: 0, betrieb: 0, sozialleben: 5 },
+        rightAnswerText: "WG-Krisensitzung einberufen!",
+        rightEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -10 }
+    },
+    {
+        personName: "Mama",
+        personEmoji: "👩",
+        phase: "beide",
+        situationText: "Mama ruft an. Zum dritten Mal heute. Sie will wissen, ob du genug Gemüse isst und was „Informatik“ eigentlich genau ist.",
+        leftAnswerText: "Ich drücke sie weg.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Ich erkläre ihr das Internet. Von vorn.",
+        rightEffects: { energie: -10, noten: 0, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        personName: "Mia (beste Freundin)",
+        personEmoji: "👩‍🦰",
+        phase: "beide",
+        situationText: "Mia hat Konzertkarten für heute Abend. Morgen früh musst du um 8 Uhr fit sein – egal ob Hörsaal oder Büro.",
+        leftAnswerText: "Sorry, Pflichtbewusstsein.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Schlafen ist überbewertet!",
+        rightEffects: { energie: -15, noten: 0, betrieb: 0, sozialleben: 15 }
+    },
+    {
+        personName: "Herr Gruber (Vermieter)",
+        personEmoji: "🧓",
+        phase: "beide",
+        situationText: "Herr Gruber will morgen „kurz die Wohnung besichtigen“. Du hast seit der letzten Klausurenphase nicht aufgeräumt.",
+        leftAnswerText: "Nachtschicht: Putzen!",
+        leftEffects: { energie: -10, noten: -5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Ich vertröste ihn mit Ausreden.",
+        rightEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -10 },
+        rightFollowUpId: "gruber_surprise_visit"
+    },
+    {
+        personName: "Ben (Mitbewohner)",
+        personEmoji: "🛋️",
+        phase: "beide",
+        situationText: "Ben schmeißt heute eine WG-Party. In eurer Küche. Er hat schon 60 Leute eingeladen. Und einen DJ.",
+        leftAnswerText: "Ich übernachte bei meinen Eltern.",
+        leftEffects: { energie: 5, noten: 5, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Ich mache die Playlist!",
+        rightEffects: { energie: -10, noten: -5, betrieb: 0, sozialleben: 15 }
+    },
+    {
+        personName: "Papa",
+        personEmoji: "👨",
+        phase: "beide",
+        situationText: "Papa will, dass du ihm „nur kurz“ den Drucker einrichtest. Am Telefon. Er weiß nicht, welchen Drucker er hat.",
+        leftAnswerText: "„Drucker sind nicht mein Fachgebiet.“",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Okay. Was steht auf dem Gerät?",
+        rightEffects: { energie: -10, noten: 0, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        personName: "Mia (beste Freundin)",
+        personEmoji: "👩‍🦰",
+        phase: "beide",
+        situationText: "Mia hat Liebeskummer und will reden. Jetzt sofort. Du sitzt gerade an einer Deadline, die in drei Stunden endet.",
+        leftAnswerText: "Ich rufe sie morgen an.",
+        leftEffects: { energie: 0, noten: 10, betrieb: 0, sozialleben: -15 },
+        rightAnswerText: "Ich komme sofort – mit Eis.",
+        rightEffects: { energie: -5, noten: -10, betrieb: 0, sozialleben: 15 }
+    },
+    {
+        personName: "Herr Gruber (Vermieter)",
+        personEmoji: "🧓",
+        phase: "beide",
+        situationText: "Herr Gruber kündigt an, dass die Heizung diesen Winter „eher symbolisch“ laufen wird. Aus Kostengründen.",
+        leftAnswerText: "Ich lerne nur noch in der warmen Bib.",
+        leftEffects: { energie: -5, noten: 10, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Ich gehe zum Mieterverein.",
+        rightEffects: { energie: -10, noten: 0, betrieb: 0, sozialleben: 5 }
+    },
+    {
+        personName: "Mama",
+        personEmoji: "👩",
+        phase: "beide",
+        situationText: "Mama schickt ein Carepaket: Nudeln, Socken und einen Zeitungsartikel mit dem Titel „Junge Menschen und Burnout“.",
+        leftAnswerText: "Ich esse alles in einer Nacht.",
+        leftEffects: { energie: 10, noten: -5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Ich rufe sie an und bedanke mich.",
+        rightEffects: { energie: -5, noten: 0, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        personName: "Ben (Mitbewohner)",
+        personEmoji: "🛋️",
+        phase: "beide",
+        situationText: "Ben hat das WLAN-Passwort geändert, weil du „zu viel Bandbreite mit deinen Git-Pushes“ verbrauchst.",
+        leftAnswerText: "Ich hacke das WLAN. Ethisch.",
+        leftEffects: { energie: 0, noten: 5, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Ich backe ihm einen Kuchen.",
+        rightEffects: { energie: -10, noten: 0, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        personName: "Mia (beste Freundin)",
+        personEmoji: "👩‍🦰",
+        phase: "beide",
+        situationText: "Mia plant einen Wochenendtrip nach Amsterdam. Es ist ausgerechnet das Wochenende vor deiner großen Abgabe.",
+        leftAnswerText: "Nächstes Mal bestimmt.",
+        leftEffects: { energie: 0, noten: 5, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Ich nehme den Laptop mit!",
+        rightEffects: { energie: -5, noten: -10, betrieb: 0, sozialleben: 15 }
+    },
+    {
+        personName: "Herr Gruber (Vermieter)",
+        personEmoji: "🧓",
+        phase: "beide",
+        situationText: "Herr Gruber bietet dir 50 € Mietminderung, wenn du für seinen Kegelclub eine „Homepage im Internet“ baust.",
+        leftAnswerText: "Mit WordPress? Niemals.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Deal! Ich baue sie in React.",
+        rightEffects: { energie: -10, noten: 0, betrieb: 5, sozialleben: 5 }
+    }
+];
+
+/* ---------------------------------------------------------------------
+ *  FOLGEKARTEN
+ *  Werden nur durch bestimmte Entscheidungen in den Stapel eingefügt
+ *  (siehe leftFollowUpId / rightFollowUpId).
+ * ------------------------------------------------------------------- */
+const FOLLOW_UP_CARDS = [
+    {
+        id: "lea_force_push",
+        personName: "Lea (Kommilitonin)",
+        personEmoji: "👩‍💻",
+        phase: "theorie",
+        situationText: "Lea hat im Gruppenprojekt mit „git push --force“ deinen kompletten Code überschrieben. „Ups 🙈“, schreibt sie.",
+        leftAnswerText: "Ich schreibe alles neu. Allein.",
+        leftEffects: { energie: -15, noten: 10, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Wir retten es zusammen per Reflog.",
+        rightEffects: { energie: -5, noten: -5, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        id: "kevin_lan_protokoll",
+        personName: "Kevin (Kommilitone)",
+        personEmoji: "🧑‍💻",
+        phase: "theorie",
+        situationText: "Kevin erinnert dich an die LAN-Party-Regel: Wer verliert, schreibt alle Laborprotokolle für den Kurs. Du hast verloren.",
+        leftAnswerText: "Ich fordere eine Revanche!",
+        leftEffects: { energie: 0, noten: -10, betrieb: 0, sozialleben: 10 },
+        rightAnswerText: "Ich schreibe die Protokolle. Seufz.",
+        rightEffects: { energie: -15, noten: 10, betrieb: 0, sozialleben: 5 }
+    },
+    {
+        id: "lambda_promotion",
+        personName: "Prof. Dr. Lambda",
+        personEmoji: "👨‍🏫",
+        phase: "theorie",
+        situationText: "Prof. Lambda ist begeistert von deiner Hilfskraft-Arbeit: „Wollen Sie nach dem Bachelor bei mir promovieren? Dauert nur neun Jahre.“",
+        leftAnswerText: "Ich bleibe lieber dual.",
+        leftEffects: { energie: 0, noten: -5, betrieb: 10, sozialleben: 0 },
+        rightAnswerText: "Ich denke ernsthaft darüber nach …",
+        rightEffects: { energie: 0, noten: 15, betrieb: -10, sozialleben: 0 }
+    },
+    {
+        id: "friday_release_disaster",
+        personName: "Frau Klein (Teamleitung)",
+        personEmoji: "👩‍💼",
+        phase: "praxis",
+        situationText: "Montag, 7:58 Uhr. Das Freitags-Release hat die Testdatenbank gelöscht. Und die Produktionsdatenbank. Alle schauen dich an.",
+        leftAnswerText: "Das war der Cronjob, nicht ich!",
+        leftEffects: { energie: 5, noten: 0, betrieb: -10, sozialleben: 0 },
+        rightAnswerText: "Ich spiele das Backup ein. Es gibt doch eins … oder?",
+        rightEffects: { energie: -15, noten: 0, betrieb: 15, sozialleben: 0 }
+    },
+    {
+        id: "tim_production_optimizer",
+        personName: "Tim (Praktikant)",
+        personEmoji: "🧒",
+        phase: "praxis",
+        situationText: "Ihr habt den Testserver heimlich gerettet. Jetzt will Tim gemeinsam mit dir die Produktionsserver „optimieren“.",
+        leftAnswerText: "Tim. Nein. Finger weg.",
+        leftEffects: { energie: 0, noten: 0, betrieb: 10, sozialleben: -10 },
+        rightAnswerText: "Zusammen sind wir unaufhaltsam!",
+        rightEffects: { energie: 0, noten: 0, betrieb: -15, sozialleben: 10 }
+    },
+    {
+        id: "gruber_surprise_visit",
+        personName: "Herr Gruber (Vermieter)",
+        personEmoji: "🧓",
+        phase: "beide",
+        situationText: "Herr Gruber steht unangekündigt vor der Tür: „Sie haben mich jetzt dreimal vertröstet.“ Er sieht den Pizzakarton-Turm.",
+        leftAnswerText: "Ich tue so, als wäre ich nicht da.",
+        leftEffects: { energie: 5, noten: 0, betrieb: 0, sozialleben: -10 },
+        rightAnswerText: "Ich räume auf, während er zuschaut.",
+        rightEffects: { energie: -15, noten: -5, betrieb: 0, sozialleben: 5 }
+    }
+];
+
+/* ---------------------------------------------------------------------
+ *  SELTENE SONDERKARTEN
+ *  Erscheinen zufällig (geringe Chance) und höchstens einmal pro Spiel.
+ * ------------------------------------------------------------------- */
+const SPECIAL_CARDS = [
+    {
+        id: "server_down_deadline",
+        personName: "Moodle-Server",
+        personEmoji: "🔥",
+        phase: "beide",
+        situationText: "Abgabetag, 23:55 Uhr. Der Moodle-Server ist abgestürzt. Dein Upload hängt bei 99 %.",
+        leftAnswerText: "Screenshot an die Studiengangsleitung!",
+        leftEffects: { energie: -15, noten: 5, betrieb: 0, sozialleben: 0 },
+        rightAnswerText: "Ich akzeptiere mein Schicksal.",
+        rightEffects: { energie: 10, noten: -15, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        id: "fire_alarm_exam",
+        personName: "Feueralarm",
+        personEmoji: "🚨",
+        phase: "theorie",
+        situationText: "Feueralarm mitten in der Mathe-Klausur! Alle müssen raus. Dein Blatt ist erst halb voll.",
+        leftAnswerText: "Nur noch diese eine Aufgabe …",
+        leftEffects: { energie: -10, noten: 10, betrieb: 0, sozialleben: -5 },
+        rightAnswerText: "Raus! Draußen gibt's Eis.",
+        rightEffects: { energie: 5, noten: -10, betrieb: 0, sozialleben: 10 }
+    },
+    {
+        id: "board_member_kitchen",
+        personName: "Ein Vorstandsmitglied",
+        personEmoji: "🕴️",
+        phase: "praxis",
+        situationText: "Ein Vorstandsmitglied hat sich in eure Teeküche verirrt und fragt dich, was du hier eigentlich so machst.",
+        leftAnswerText: "Elevator-Pitch meines Projekts!",
+        leftEffects: { energie: -10, noten: 0, betrieb: 15, sozialleben: 0 },
+        rightAnswerText: "Ich zeige ihm, wo der Kaffee ist.",
+        rightEffects: { energie: 0, noten: 0, betrieb: -5, sozialleben: 10 }
+    },
+    {
+        id: "power_outage",
+        personName: "Stromausfall",
+        personEmoji: "🌩️",
+        phase: "beide",
+        situationText: "Stromausfall im ganzen Viertel. Dein letzter Commit ist sechs Stunden her. Dein Laptop-Akku zeigt 4 %.",
+        leftAnswerText: "Ich gehe zu Mia, sie hat Kerzen.",
+        leftEffects: { energie: 0, noten: -10, betrieb: 0, sozialleben: 10 },
+        rightAnswerText: "Ich programmiere auf Papier wie 1970.",
+        rightEffects: { energie: -10, noten: 5, betrieb: 0, sozialleben: 0 }
+    },
+    {
+        id: "keyboard_cat",
+        personName: "Eine fremde Katze",
+        personEmoji: "🐈",
+        phase: "beide",
+        situationText: "Eine fremde Katze kam durchs Fenster und schläft auf deiner Tastatur. Sie hat 400 Zeilen „jjjjjjj“ committet.",
+        leftAnswerText: "Katze adoptieren!",
+        leftEffects: { energie: 5, noten: -10, betrieb: 0, sozialleben: 10 },
+        rightAnswerText: "Sanft nach draußen tragen.",
+        rightEffects: { energie: -5, noten: 5, betrieb: 0, sozialleben: 0 }
+    }
+];
+
+/** Alle "normalen" Karten, aus denen der Stapel jeder Phase gebaut wird */
+const STANDARD_CARDS = [...THEORY_CARDS, ...PRACTICE_CARDS, ...BOTH_PHASES_CARDS];
+
+
+/* =====================================================================
+ *  KONFIGURATION & KONSTANTEN
+ * ===================================================================== */
+
+const GAME_RULES = {
+    startValue: 50,                     // Startwert jedes Balkens
+    minimumValue: 0,                    // Balken auf 0  -> Game Over
+    maximumValue: 100,                  // Balken auf 100 -> Game Over
+    criticalLowThreshold: 15,           // unter diesem Wert wird der Balken rot
+    criticalHighThreshold: 85,          // über diesem Wert wird der Balken rot
+    cardsPerPhase: 10,                  // Karten pro Theorie- bzw. Praxisphase
+    totalSemesters: 6,                  // so viele Semester bis zum Bachelor
+    difficultyIncreasePerSemester: 0.10,// +10 % Effektstärke pro Semester
+    specialCardChance: 0.06,            // Chance pro Zug auf eine Sonderkarte
+    followUpMinDelay: 2,                // Folgekarte frühestens nach X Karten
+    followUpMaxDelay: 5,                // Folgekarte spätestens nach X Karten (falls Phase passt)
+    bigChangeThreshold: 15              // ab dieser Änderung wackelt der Bildschirm
+};
+
+const SWIPE_SETTINGS = {
+    previewDistance: 25,                // ab hier wird die Antwort eingeblendet
+    commitDistance: 110,                // ab hier zählt das Loslassen als Entscheidung
+    keyboardPreviewOffset: 95,          // so weit kippt die Karte bei Pfeiltasten-Vorschau
+    maximumTiltDegrees: 14              // maximale Neigung der Karte beim Ziehen
+};
+
+const BAR_DEFINITIONS = [
+    { key: "energie",     label: "Energie",     icon: "⚡", color: 0xF5C542 },
+    { key: "noten",       label: "Noten",       icon: "📚", color: 0x4A90E2 },
+    { key: "betrieb",     label: "Betrieb",     icon: "💼", color: 0x2ECC71 },
+    { key: "sozialleben", label: "Sozialleben", icon: "🎉", color: 0xB86BFF }
+];
+
+const GAME_OVER_ENDINGS = {
+    energie: {
+        low: {
+            emoji: "🪫",
+            title: "Burnout",
+            text: "Drei Deadlines, zwei Klausuren und ein Praxisbericht – dein Akku steht bei 0 %. Du schläfst 14 Stunden am Stück und wachst erst wieder auf, als das Semester ohne dich weitergezogen ist."
+        },
+        high: {
+            emoji: "😴",
+            title: "Tiefenentspannt",
+            text: "Du bist so entspannt, dass du die Abgabe deiner Projektarbeit schlicht verpennt hast. Der Wecker hat geklingelt. Du hast ihn meditativ ignoriert. Namaste, Drittversuch."
+        }
+    },
+    noten: {
+        low: {
+            emoji: "📉",
+            title: "Exmatrikuliert",
+            text: "Drittversuch vergeigt. Das Prüfungsamt schickt dir einen Brief mit den schönen Worten „endgültig nicht bestanden“. Immerhin: Der Brief ist tadellos formatiert."
+        },
+        high: {
+            emoji: "🧪",
+            title: "Ewiger Doktorand",
+            text: "Deine Noten sind so gut, dass der Prof dich nicht mehr gehen lässt. Du wirst ewiger Doktorand am Lehrstuhl, schreibst Paper um Paper und siehst nie wieder Tageslicht. Oder ein Gehalt."
+        }
+    },
+    betrieb: {
+        low: {
+            emoji: "📄",
+            title: "Vertrag gekündigt",
+            text: "Dein Praxispartner hat genug. Nach dem dritten „Mach ich morgen“ liegt die Kündigung deines Studienvertrags auf dem Tisch. Ohne Praxispartner kein duales Studium."
+        },
+        high: {
+            emoji: "🏭",
+            title: "Unersetzbar",
+            text: "Du bist im Projekt so „unersetzbar“, dass dein Betrieb dich nicht mehr zur Theoriephase lässt. Das Studium wird „direkt nach dem Go-Live“ fortgesetzt. Es gibt keinen Go-Live."
+        }
+    },
+    sozialleben: {
+        low: {
+            emoji: "🤖",
+            title: "Einsiedler-Modus",
+            text: "Du redest nur noch mit dem Compiler. Er antwortet ausschließlich mit Fehlermeldungen, aber immerhin antwortet er. Deine Freunde haben eine Vermisstenanzeige aufgegeben."
+        },
+        high: {
+            emoji: "🪩",
+            title: "Dauerparty",
+            text: "Jeden Abend Party, jedes Wochenende Festival. Du kennst jede DJane der Stadt, aber nicht mehr den Weg zur DHBW. Das Studium hat dich offiziell als „verschollen“ gemeldet."
+        }
+    }
+};
+
+/** Kurze Stimmungstexte für die Phasenwechsel */
+const PHASE_FLAVOR_TEXTS = {
+    theorie: [
+        "Vorlesungen, Mensa, Klausurenphase – willkommen zurück an der DHBW!",
+        "Zeit, die Lerngruppe zu reaktivieren. Und die Kaffeemaschine.",
+        "Die Profs haben neue Folien. Es sind nur 400 Stück.",
+        "Dein Rucksack riecht noch nach dem letzten Mensa-Eintopf."
+    ],
+    praxis: [
+        "Zurück im Betrieb: Tickets, Meetings und der Praxisbericht warten.",
+        "Dein Laptop hat in der Zwischenzeit 47 Updates gesammelt.",
+        "Das Team hat dich vermisst. Und den Build kaputt gemacht.",
+        "Neues Sprint-Board, alte Bugs. Willkommen zurück!"
+    ]
+};
+
+const HIGHSCORE_STORAGE_KEY = "dualSurvival.highscoreSemesters";
+
+
+
+/* Original card data and balance rules above are unchanged.
+   The renderer below uses native HTML/SVG; no network access is required. */
+class SurvivalEngine {
+ constructor(random = Math.random) { this.random=random; this.reset(); }
+ reset(){
+  this.values=Object.fromEntries(BAR_DEFINITIONS.map(b=>[b.key,GAME_RULES.startValue]));
+  this.semester=1;this.phase='theorie';this.cardsPlayed=0;this.completed=0;this.decisions=0;
+  this.piles={theorie:[],praxis:[]};this.pending=[];this.usedSpecial=new Set();this.usedFollow=new Set();this.last=null;this.active=null;this.ended=false;
+ }
+ pick(a){return a[Math.floor(this.random()*a.length)];}
+ shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(this.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+ matches(card){return card.phase===this.phase||card.phase==='beide';}
+ effects(raw){let factor=1+(this.semester-1)*GAME_RULES.difficultyIncreasePerSemester;return Object.fromEntries(BAR_DEFINITIONS.map(b=>[b.key,Math.round((raw[b.key]||0)*factor)]));}
+ draw(){
+  if(this.ended) return null;
+  const index=this.pending.findIndex(p=>p.due<=0&&this.matches(p.card));
+  let next;
+  if(index>=0){const p=this.pending.splice(index,1)[0];next={card:p.card,kind:'followUp',context:p.context};}
+  if(!next && this.random()<GAME_RULES.specialCardChance){const available=SPECIAL_CARDS.filter(c=>!this.usedSpecial.has(c.id)&&this.matches(c));if(available.length){const card=this.pick(available);this.usedSpecial.add(card.id);next={card,kind:'special'};}}
+  if(!next){let pile=this.piles[this.phase];if(!pile.length){pile=this.shuffle(STANDARD_CARDS.filter(c=>this.matches(c)));this.piles[this.phase]=pile;}let card=pile.pop();if(card===this.last&&pile.length){const alternative=pile.pop();pile.unshift(card);card=alternative;}next={card,kind:'standard'};}
+  this.last=next.card;this.active=next;return next;
+ }
+ decide(side){
+  if(!this.active||this.ended||!['left','right'].includes(side)) return null;
+  const {card}=this.active;this.active=null;
+  this.pending.forEach(p=>p.due--);
+  const id=card[side+'FollowUpId'];
+  if(id&&!this.usedFollow.has(id)){const follow=FOLLOW_UP_CARDS.find(c=>c.id===id);if(follow){this.usedFollow.add(id);const due=GAME_RULES.followUpMinDelay+Math.floor(this.random()*(GAME_RULES.followUpMaxDelay-GAME_RULES.followUpMinDelay+1));this.pending.push({card:follow,due,context:'Nach deiner Entscheidung bei '+cleanPerson(card.personName)+'.'});}}
+  const changes=this.effects(card[side+'Effects']);this.decisions++;
+  BAR_DEFINITIONS.forEach(b=>this.values[b.key]=Math.max(GAME_RULES.minimumValue,Math.min(GAME_RULES.maximumValue,this.values[b.key]+changes[b.key])));
+  const failed=BAR_DEFINITIONS.find(b=>this.values[b.key]<=GAME_RULES.minimumValue||this.values[b.key]>=GAME_RULES.maximumValue);
+  if(failed){this.ended=true;return {type:'loss',failed:failed.key,direction:this.values[failed.key]<=GAME_RULES.minimumValue?'low':'high',changes};}
+  this.cardsPlayed++;
+  if(this.cardsPlayed>=GAME_RULES.cardsPerPhase){this.cardsPlayed=0;if(this.phase==='theorie'){this.phase='praxis';return {type:'transition',changes};}this.completed=this.semester;if(this.semester>=GAME_RULES.totalSemesters){this.ended=true;return {type:'win',changes};}this.semester++;this.phase='theorie';return {type:'transition',completed:this.completed,changes};}
+  return {type:'next',changes};
+ }
+}
+function cleanPerson(name){return name.replace(/\s*\([^)]*\)/g,'').trim();}
+
+const ICON_PATHS={
+ energie:'<path d="M13 2 5 13h6l-1 9 9-12h-6z"/>',
+ noten:'<path d="M3 4h7l2 2 2-2h7v15h-7l-2 2-2-2H3zM12 6v15M6 8h3m-3 4h3m6-4h3m-3 4h3"/>',
+ betrieb:'<rect x="3" y="7" width="18" height="14" rx="1"/><path d="M8 7V3h8v4M3 12h18m-11 0v3h4v-3"/>',
+ sozialleben:'<circle cx="8" cy="7" r="3"/><path d="M2 21v-4a6 6 0 0 1 12 0v4m2-16a3 3 0 0 1 0 6m1 3a5 5 0 0 1 5 5v2"/>',
+ sound:'<path d="M3 9h4l5-5v16l-5-5H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+ mute:'<path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/>',
+ cap:'<path d="m2 8 10-5 10 5-10 5zM6 10v7q6 5 12 0v-7m4-2v10"/>',
+ pause:'<path d="M8 3v18m8-18v18"/>'};
+function icon(key){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICON_PATHS[key]||ICON_PATHS.noten)+'</svg>';}
+const PERSON_STYLES=[
+ {match:'Gerda',shirt:'#52634b',skin:'#d5a282',hair:'#a7a093',kind:'apron',role:'Mensa',female:true},
+ {match:'Lea',shirt:'#8e5143',skin:'#d5a282',hair:'#4b3b30',kind:'student',role:'Kommilitonin',female:true},
+ {match:'Kevin',shirt:'#657264',skin:'#e4b797',hair:'#7b5035',kind:'hoodie',role:'Kommilitone'},
+ {match:'Lambda',shirt:'#858777',skin:'#d9ac89',hair:'#b0aca0',kind:'prof',role:'Dozent'},
+ {match:'Byte',shirt:'#a15b4c',skin:'#c89476',hair:'#393a34',kind:'prof',role:'Dozentin',female:true},
+ {match:'Klein',shirt:'#6c786b',skin:'#e4b797',hair:'#60412f',kind:'office',role:'Teamleitung',female:true},
+ {match:'Schmitt',shirt:'#8f9285',skin:'#e0ad8b',hair:'#5d5548',kind:'office',role:'Praxisbetreuer'},
+ {match:'Ralf',shirt:'#737c70',skin:'#d6a184',hair:'#51463a',kind:'support',role:'IT-Support'},
+ {match:'Jens',shirt:'#a47c59',skin:'#c49272',hair:'#624736',kind:'beard',role:'Kollege'},
+ {match:'Tim',shirt:'#a96d50',skin:'#e4b797',hair:'#7d5738',kind:'hoodie',role:'Schülerpraktikant'},
+ {match:'Lerngruppe',shirt:'#7c8572',skin:'#d2a080',hair:'#4b3e33',kind:'group',role:'Dein Kurs'},
+ {match:'Studiengangsleitung',shirt:'#747e74',skin:'#d4a181',hair:'#6f6657',kind:'prof',role:'Studienorganisation'}
+];
+function personStyle(name){return PERSON_STYLES.find(p=>name.includes(p.match));}
+function roleFor(card){const m=card.personName.match(/\(([^)]+)\)/);return m?m[1]:(personStyle(card.personName)?.role||(card.phase==='praxis'?'Im Betrieb':card.phase==='theorie'?'Auf dem Campus':'Studienalltag'));}
+function portrait(name){
+ const p=personStyle(name);
+ if(!p){const initials=cleanPerson(name).split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').replace(/[^a-zA-ZÄÖÜäöü]/g,'');return '<svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg"><path d="M42 19h116v141H42z" fill="#e4dccb" stroke="#cec5b4"/><path d="M53 139h94M53 146h75" stroke="#b63832"/><text x="100" y="104" text-anchor="middle" font-family="Georgia,serif" font-size="48" fill="#62645c">'+initials+'</text></svg>';}
+ let detail='';
+ if(p.kind==='prof') detail='<path d="M71 111l20 16 9-13 10 13 20-16" fill="#fff9ee"/><path d="M106 124v48m19-36h17m-5-12v17" stroke="#373b32"/><rect x="68" y="54" width="27" height="18" rx="6" fill="none"/><rect x="105" y="54" width="27" height="18" rx="6" fill="none"/><path d="M95 60h10"/>';
+ if(p.kind==='office') detail='<path d="m77 110 23 24 23-24-8 62H85z" fill="#f2ebdd"/><path d="m77 110-10 24 12 6-10 13m54-43 10 24-12 6 10 13" fill="none"/><rect x="126" y="142" width="16" height="23" rx="1" fill="#f2ebdd"/><path d="M135 113v29"/>';
+ if(p.kind==='hoodie') detail='<path d="M71 112q29 35 58 0M84 125v29m31-29v29m-43 14h56" fill="none"/><path d="M80 164q20-20 40 0" fill="none"/>';
+ if(p.kind==='apron') detail='<path d="M76 110v30h48v-30l12 62H64z" fill="#e5ddc9"/><path d="M76 145h48v21H76z" fill="none"/><path d="M135 133v35m-6-35q6-16 12 0z" fill="#bfb5a0"/>';
+ if(p.kind==='student') detail='<path d="M58 125l12 47m63-47-7 47" stroke="#4b3b30" stroke-width="7"/><path d="M83 134h35v28H83z" fill="#e1d8c6"/><path d="m87 139 27 0m-27 7h21" stroke="#a15b4c"/>';
+ if(p.kind==='support') detail='<path d="M73 117q27 22 54 0m-41 42h26m-25-8h26" fill="none"/><circle cx="137" cy="147" r="6" fill="#cec5b4"/><path d="M137 153v13m-4-5h7"/>';
+ let hair=p.female?'<path d="M66 65Q51 14 99 15q49-2 39 60l6 32-24-5 5-62q-29 11-48-1l-2 65-19-3z" fill="'+p.hair+'"/>':'<path d="M65 52Q60 11 103 17q35-6 34 33l-18-12-40 5-9 18z" fill="'+p.hair+'"/>';
+ let beard=p.kind==='beard'?'<path d="M70 73q6 28 30 30 24-4 31-30l-11 11-20 5-19-5z" fill="'+p.hair+'" stroke="none"/>':'';
+ let single='<path d="M31 173q3-57 46-66h47q40 10 46 66z" fill="'+p.shirt+'"/><path d="M86 88v24q14 16 28 0V88" fill="'+p.skin+'"/>'+hair+'<ellipse cx="67" cy="65" rx="6" ry="10" fill="'+p.skin+'"/><ellipse cx="134" cy="65" rx="6" ry="10" fill="'+p.skin+'"/><path d="M70 45q30-19 60 0v24q-1 29-30 34-29-5-30-34z" fill="'+p.skin+'"/>'+(!p.female?hair:'')+'<path d="M81 56h9m22 0h9" fill="none"/><circle cx="85" cy="64" r="1.7" fill="#252724" stroke="none"/><circle cx="116" cy="64" r="1.7" fill="#252724" stroke="none"/><path d="m102 64-3 12h5m-14 9q10 5 20-1" fill="none"/>'+beard+detail;
+ if(p.kind==='group') single='<g transform="translate(-10 15) scale(.8)">'+single+'</g><g transform="translate(85 32) scale(.64)">'+single+'</g>';
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 180" fill="none" stroke="#35372f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M25 166q-10-56 20-101 20-33 61-31 42 2 62 39 19 34 8 93" fill="#e8dfce" stroke="none"/>'+single+'<path d="M23 174h154" stroke="#cec5b4"/></svg>';
+}
+
+const $=id=>document.getElementById(id);
+const game=new SurvivalEngine();
+const storage={get(k,fallback){try{return window.localStorage.getItem(k)??fallback;}catch{return fallback;}},set(k,v){try{window.localStorage.setItem(k,String(v));return true;}catch{return false;}}};
+const preferences={sound:storage.get('dualSurvival.sound','off')==='on',reduced:storage.get('dualSurvival.motion','system')};
+let screen='menu',busy=false,preview=null,modal=null,previousFocus=null,pointerState=null,audio=null,resultReadyAt=0;
+const motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
+function reduced(){return preferences.reduced==='reduce'||(preferences.reduced==='system'&&motionQuery.matches);}
+function applyMotion(){document.documentElement.classList.toggle('reduced',reduced());}
+applyMotion();if(motionQuery.addEventListener)motionQuery.addEventListener('change',applyMotion);
+function sound(kind){
+ if(!preferences.sound)return;
+ try{
+ const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return;
+ audio=audio||new Audio();if(audio.state==='suspended')audio.resume().catch(()=>{});
+ const t=audio.currentTime,g=audio.createGain();g.connect(audio.destination);
+ if(kind==='paper'){const buffer=audio.createBuffer(1,Math.ceil(audio.sampleRate*.09),audio.sampleRate),samples=buffer.getChannelData(0);for(let i=0;i<samples.length;i++)samples[i]=(Math.random()*2-1)*(1-i/samples.length);let source=audio.createBufferSource(),filter=audio.createBiquadFilter();source.buffer=buffer;filter.type='lowpass';filter.frequency.value=1800;source.connect(filter);filter.connect(g);g.gain.setValueAtTime(.026,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);source.start(t);source.stop(t+.1);}
+ else{const osc=audio.createOscillator();osc.type='sine';osc.frequency.setValueAtTime(kind==='warning'?240:kind==='win'?520:340,t);osc.frequency.exponentialRampToValueAtTime(kind==='win'?780:kind==='warning'?180:220,t+.1);osc.connect(g);g.gain.setValueAtTime(.035,t);g.gain.exponentialRampToValueAtTime(.001,t+.15);osc.start(t);osc.stop(t+.17);}
+ }catch{/* Sound must never interrupt a game. */}
+}
+function renderSound(){$('sound-icon').innerHTML=icon(preferences.sound?'sound':'mute');$('sound-label').textContent=preferences.sound?'Ton an':'Ton aus';$('sound-button').setAttribute('aria-pressed',String(preferences.sound));}
+function highscore(){const n=parseInt(storage.get(HIGHSCORE_STORAGE_KEY,'0'),10);return Number.isNaN(n)?0:n;}
+function saveScore(){if(game.completed>highscore()){const saved=storage.set(HIGHSCORE_STORAGE_KEY,game.completed);return {newRecord:true,saved};}return {newRecord:false,saved:true};}
+function announce(text){$('announcer').textContent=text;}
+function showView(view){screen=view;for(const v of ['menu','game','result'])$(v+'-view').hidden=v!==view;$('pause-button').hidden=view!=='game';$('header-status').textContent=view==='game'?'SEMESTER '+game.semester+' / '+GAME_RULES.totalSemesters:'HÖRSAAL / BÜRO';}
+function renderMenu(){showView('menu');$('menu-record').textContent='Bisher geschafft: '+highscore()+' / '+GAME_RULES.totalSemesters+' Semester';$('menu-portrait').innerHTML=portrait('Frau Klein');}
+function isCritical(v){return v<GAME_RULES.criticalLowThreshold||v>GAME_RULES.criticalHighThreshold;}
+function initResources(){
+ $('resources').innerHTML=BAR_DEFINITIONS.map(b=>'<div class="resource" id="resource-'+b.key+'"><div class="resource-top">'+icon(b.key)+'<span class="resource-label">'+b.label+'</span><span class="resource-value" id="value-'+b.key+'">50</span></div><div class="track" role="meter" aria-label="'+b.label+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" id="meter-'+b.key+'"><div class="fill" id="fill-'+b.key+'"></div></div><div class="resource-hint" id="hint-'+b.key+'"></div><span class="delta" id="delta-'+b.key+'" hidden></span></div>').join('');
+}
+function updateResources(changes){
+ let warning=false;
+ for(const b of BAR_DEFINITIONS){const v=game.values[b.key],el=$('resource-'+b.key),was=el.classList.contains('critical');el.classList.toggle('critical',isCritical(v));$('value-'+b.key).textContent=v;$('fill-'+b.key).style.width=v+'%';$('meter-'+b.key).setAttribute('aria-valuenow',v);$('meter-'+b.key).setAttribute('aria-valuetext',v+' von 100'+(isCritical(v)?'; kritischer Bereich':''));$('hint-'+b.key).textContent=isCritical(v)?(v<GAME_RULES.criticalLowThreshold?'! Untere Grenze nah':'! Obere Grenze nah'):'';const delta=$('delta-'+b.key);delta.hidden=!changes||!changes[b.key];if(changes&&changes[b.key]){delta.textContent=(changes[b.key]>0?'+':'')+changes[b.key];delta.classList.toggle('warn',isCritical(v));}if(!was&&isCritical(v))warning=true;}
+ if(warning)sound('warning');
+}
+function updateStatus(){
+ const phase=game.phase==='theorie'?'Theoriephase':'Praxisphase';$('phase-label').textContent='Semester '+game.semester+' / '+GAME_RULES.totalSemesters+' · '+phase;$('card-count').textContent='Karte '+Math.min(game.cardsPlayed+1,GAME_RULES.cardsPerPhase)+' / '+GAME_RULES.cardsPerPhase;$('header-status').textContent='SEMESTER '+game.semester+' / '+GAME_RULES.totalSemesters+' · '+phase.toUpperCase();$('decision-count').textContent=game.decisions+' Entscheidungen';
+ const current=(game.semester-1)*2+(game.phase==='praxis'?1:0);
+ $('progress').innerHTML=Array.from({length:GAME_RULES.totalSemesters},(_,i)=>'<li class="semester '+(i+1===game.semester?'active':'')+'" '+(i+1===game.semester?'aria-current="step"':'')+' aria-label="Semester '+(i+1)+(i+1<game.semester?' abgeschlossen':i+1===game.semester?' aktuell':' ausstehend')+'"><span>'+(i+1)+'</span><span class="phase-marks" aria-hidden="true">'+[0,1].map(p=>'<span class="phase-mark '+(i*2+p<current?'done':i*2+p===current?'current':'')+'"></span>').join('')+'</span></li>').join('');
+}
+function setBusy(value){busy=value;$('left-answer').disabled=value;$('right-answer').disabled=value;$('pause-button').disabled=value;}
+function clearPreview(){preview=null;pointerState=null;$('card').style.transform='';$('card').classList.remove('dragging');for(const side of ['left','right'])$(side+'-answer').classList.remove('selected');for(const b of BAR_DEFINITIONS)$('resource-'+b.key).classList.remove('affected');$('interaction-hint').innerHTML='Antwort anklicken oder Karte ziehen.<br>← / → Vorschau · gleiche Taste oder Enter bestätigt.';}
+function showPreview(side,offset){
+ if(!game.active||busy||modal)return;
+ const changed=preview!==side;preview=side;
+ const x=offset??(side==='left'?-SWIPE_SETTINGS.keyboardPreviewOffset:SWIPE_SETTINGS.keyboardPreviewOffset);
+ if(!reduced())$('card').style.transform='translateX('+x+'px) rotate('+Math.max(-8,Math.min(8,x/16))+'deg)';
+ for(const s of ['left','right'])$(s+'-answer').classList.toggle('selected',s===side);
+ const effects=game.effects(game.active.card[side+'Effects']);for(const b of BAR_DEFINITIONS)$('resource-'+b.key).classList.toggle('affected',effects[b.key]!==0);
+ $('interaction-hint').textContent='Vorschau · Enter oder dieselbe Pfeiltaste bestätigt. Escape bricht ab.';
+ if(changed)announce('Vorschau: '+game.active.card[side+'AnswerText']+'. Betroffen: '+BAR_DEFINITIONS.filter(b=>effects[b.key]!==0).map(b=>b.label).join(', ')+'. Enter bestätigt.');
+}
+function spawn(){
+ const next=game.draw();if(!next)return;
+ clearPreview();const {card,kind,context}=next;
+ $('card').classList.remove('leaving-left','leaving-right','entering');$('card-location').textContent=(game.phase==='theorie'?'Theorie · Campus':'Praxis · Betrieb');$('card-kind').innerHTML=kind==='special'?'<span class="stamp">UNGEPLANT</span>':'';
+ $('person-name').textContent=cleanPerson(card.personName);$('person-role').textContent=roleFor(card);$('card-portrait').innerHTML=portrait(card.personName);$('situation').textContent=card.situationText;$('follow-context').hidden=kind!=='followUp';$('follow-context').textContent=context||'Eine frühere Entscheidung hat Folgen.';
+ $('left-text').textContent=card.leftAnswerText;$('right-text').textContent=card.rightAnswerText;
+ for(const b of BAR_DEFINITIONS)$('delta-'+b.key).hidden=true;
+ if(!reduced()){void $('card').offsetWidth;$('card').classList.add('entering');}
+ updateStatus();setBusy(false);
+ announce(cleanPerson(card.personName)+'. '+card.situationText+' Links: '+card.leftAnswerText+' Rechts: '+card.rightAnswerText);
+}
+function commit(side){
+ if(screen!=='game'||busy||modal||!game.active)return;
+ setBusy(true);clearPreview();sound('paper');
+ const outcome=game.decide(side);if(!outcome){setBusy(false);return;}
+ $('card').classList.add('leaving-'+side);
+ window.setTimeout(()=>{
+ updateResources(outcome.changes);updateStatus();
+ announce('Entscheidung bestätigt. '+BAR_DEFINITIONS.filter(b=>outcome.changes[b.key]).map(b=>b.label+' '+game.values[b.key]).join(', ')+'.');
+ window.setTimeout(()=>{if(outcome.type==='loss'||outcome.type==='win')showResult(outcome);else if(outcome.type==='transition')showTransition(outcome.completed);else spawn();},reduced()?30:240);
+ },reduced()?30:230);
+}
+function startGame(){
+ if(busy||modal)return;
+ sound('click');game.reset();initResources();showView('game');updateResources();updateStatus();setBusy(true);showTransition();
+}
+function showTransition(completed){
+ const theory=game.phase==='theorie';
+ const flavor=theory?'Der Stundenplan ist neu. Der Raumplan nicht.':'Der Firmenlaptop kennt dein Passwort nicht mehr.';
+ const bonus=Math.round((game.semester-1)*GAME_RULES.difficultyIncreasePerSemester*100);
+ openDialog('transition','<div class="eyebrow">'+(completed?'Semester '+completed+' abgeschlossen':'Nächste Station')+'</div><h2 id="dialog-title" class="transition-heading">Semester '+game.semester+'</h2><p><strong>'+(theory?'Theoriephase · DHBW':'Praxisphase · Praxispartner')+'</strong></p><p class="transition-detail">'+flavor+'</p>'+(theory&&bonus?'<p class="dialog-note">Die Entscheidungseffekte sind jetzt '+bonus+' % stärker als im ersten Semester.</p>':'')+'<div class="dialog-actions"><button class="primary" id="continue-button">Weiter <span aria-hidden="true">→</span></button></div>');
+ $('continue-button').addEventListener('click',()=>{closeDialog(false);spawn();$('left-answer').focus({preventScroll:true});});
+}
+function openDialog(type,content){
+ if(modal)return;
+ previousFocus=document.activeElement;modal=type;$('dialog').innerHTML=content;$('overlay').hidden=false;$('shell').inert=true;
+ const first=$('dialog').querySelector('button,input');if(first)first.focus({preventScroll:true});
+}
+function closeDialog(restore=true){
+ if(!modal)return;
+ $('overlay').hidden=true;$('shell').inert=false;modal=null;
+ if(restore&&previousFocus&&document.contains(previousFocus)&&!previousFocus.hidden&&!previousFocus.disabled)previousFocus.focus({preventScroll:true});
+}
+function help(){
+ if(busy||modal)return;
+ openDialog('help','<div class="eyebrow">Kurz erklärt</div><h2 id="dialog-title">Zwischen zwei Terminen.</h2><ol><li>Entscheide dich auf jeder Karte für eine von zwei Antworten.</li><li>Halte Energie, Noten, Betrieb und Sozialleben zwischen <strong>0 und 100</strong>. Beide Grenzwerte beenden den Versuch.</li><li>Überstehe sechs Semester. Dann ist der Bachelor geschafft.</li></ol><p>Ein Semester besteht aus zehn Theorie- und zehn Praxiskarten. Ab dem zweiten Semester wirken Entscheidungen stärker.</p><p class="dialog-note">Karte ziehen oder Antwort anklicken.<br>← / →: Vorschau; gleiche Taste, Enter oder Leertaste: bestätigen.<br>↓ / Escape: Vorschau abbrechen.<br>M: Ton umschalten · P: Pause.<br>Punkte und Markierungen zeigen betroffene Bereiche, nicht die Richtung der Änderung. Ein Plus ist nicht immer gut.</p><div class="dialog-actions"><button class="primary" id="close-help">Verstanden</button></div>');$('close-help').addEventListener('click',()=>closeDialog());
+}
+function pause(){
+ if(busy||modal||screen!=='game')return;
+ clearPreview();
+ openDialog('pause','<div class="eyebrow">Durchatmen</div><h2 id="dialog-title">Der Kalender kann warten.</h2><p>Deine Karte bleibt hier. Es läuft kein Countdown.</p><label class="setting"><input type="checkbox" id="motion-setting" '+(reduced()?'checked':'')+'> Weniger Bewegung</label><p class="dialog-note">Ton und Bewegung werden, soweit dein Browser es erlaubt, gespeichert. Dein laufender Versuch wird nicht gespeichert.</p><div class="dialog-actions"><button class="primary" id="resume-button">Weiterspielen</button><button class="secondary" id="quit-button">Versuch beenden</button></div>');
+ $('motion-setting').addEventListener('change',e=>{preferences.reduced=e.target.checked?'reduce':'full';storage.set('dualSurvival.motion',preferences.reduced);applyMotion();});
+ $('resume-button').addEventListener('click',()=>closeDialog());$('quit-button').addEventListener('click',confirmQuit);
+}
+function confirmQuit(){
+ $('dialog').innerHTML='<div class="eyebrow">Zum Menü</div><h2 id="dialog-title">Versuch wirklich beenden?</h2><p>Dein Fortschritt in diesem Versuch geht verloren. Bereits abgeschlossene Semester zählen für deinen Rekord.</p><div class="dialog-actions"><button class="primary" id="cancel-quit">Weiterstudieren</button><button class="secondary" id="confirm-quit">Beenden</button></div>';
+ $('cancel-quit').addEventListener('click',()=>closeDialog());$('confirm-quit').addEventListener('click',()=>{saveScore();closeDialog(false);clearPreview();game.active=null;renderMenu();$('start-button').focus();});$('cancel-quit').focus();
+}
+function resultIllustration(key){
+ if(key==='win')return '<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m20 37 60-23 60 23-60 24z" fill="#e4dccb"/><path d="M45 49v27q35 23 70 0V49m25-12v42m0 0-5 12h10zM27 96h106"/></svg>';
+ return '<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M45 12h64v81H45z" fill="#fff9ee"/><path d="M35 22v80h64M56 61h43m-43 9h32m-32 9h25" stroke="#cec5b4"/><g transform="translate(60 23) scale(1.4)">'+(ICON_PATHS[key]||ICON_PATHS.noten)+'</g><path d="m108 83 11-7 3 4-11 7zM23 105h112"/></svg>';
+}
+function showResult(outcome){
+ clearPreview();setBusy(false);const win=outcome.type==='win',score=saveScore();showView('result');resultReadyAt=Date.now()+450;
+ const ending=win?null:GAME_OVER_ENDINGS[outcome.failed][outcome.direction];
+ $('result-art').innerHTML=resultIllustration(win?'win':outcome.failed);$('result-eyebrow').textContent=win?'Studium abgeschlossen':'Dieser Versuch ist vorbei';$('result-title').textContent=win?'Bachelor geschafft.':ending.title;
+ $('result-text').textContent=win?'Sechs Semester zwischen Hörsaal und Büro. Du bist durch. Heute Abend steht nichts mehr im Kalender.':(outcome.failed==='energie'&&outcome.direction==='low'?'Du brauchst eine Pause. Klausuren, Arbeit und Abgaben haben deine Energie aufgebraucht. Der nächste Versuch kann warten.':ending.text);
+ const stats=win?[['Abgeschlossen',GAME_RULES.totalSemesters+' Semester'],['Entscheidungen',game.decisions],...BAR_DEFINITIONS.map(b=>[b.label,game.values[b.key]+' / 100'])]:[['Ursache',BAR_DEFINITIONS.find(b=>b.key===outcome.failed).label+' bei '+(outcome.direction==='low'?'0':'100')],['Erreicht','Semester '+game.semester+' · '+(game.phase==='theorie'?'Theorie':'Praxis')],['Abgeschlossen',game.completed+' Semester'],['Entscheidungen',game.decisions]];
+ $('result-stats').replaceChildren();for(const [label,value] of stats){const div=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;div.append(dt,dd);$('result-stats').append(div);}
+ $('result-record').textContent=(score.newRecord?'Neuer Rekord: ':'Bisher geschafft: ')+Math.max(highscore(),game.completed)+' / '+GAME_RULES.totalSemesters+' Semester'+(!score.saved?' · Speicherung nicht möglich':'');$('restart-button').textContent=win?'Neues Studium beginnen':'Noch ein Versuch';$('result-title').focus({preventScroll:true});sound(win?'win':'warning');if(win&&!reduced())confetti();announce(win?'Bachelor geschafft.':ending.title+'. Versuch beendet.');
+}
+function confetti(){for(let i=0;i<22;i++){const p=document.createElement('i');p.className='confetti';p.style.left=(8+Math.random()*84)+'%';p.style.background=['#b63832','#cec5b4','#52634b'][i%3];p.style.animationDelay=(Math.random()*.25)+'s';document.body.append(p);window.setTimeout(()=>p.remove(),1900);}}
+function toggleSound(){preferences.sound=!preferences.sound;storage.set('dualSurvival.sound',preferences.sound?'on':'off');renderSound();if(preferences.sound)sound('click');}
+$('sound-button').addEventListener('click',toggleSound);$('help-button').addEventListener('click',help);$('menu-help').addEventListener('click',help);$('pause-button').addEventListener('click',pause);$('start-button').addEventListener('click',startGame);$('restart-button').addEventListener('click',startGame);$('back-button').addEventListener('click',()=>{renderMenu();$('start-button').focus();});
+for(const side of ['left','right'])$(side+'-answer').addEventListener('click',()=>commit(side));
+const cardEl=$('card');
+cardEl.addEventListener('pointerdown',e=>{if(screen!=='game'||busy||modal||!game.active||e.button!==0)return;pointerState={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,drag:false};});
+cardEl.addEventListener('pointermove',e=>{
+ const p=pointerState;if(!p||p.id!==e.pointerId||busy||modal)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;
+ if(!p.drag&&Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>12){pointerState=null;return;}
+ if(!p.drag&&Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)){p.drag=true;cardEl.setPointerCapture(e.pointerId);cardEl.classList.add('dragging');}
+ if(!p.drag)return;e.preventDefault();p.dx=dx;
+ if(Math.abs(dx)>=SWIPE_SETTINGS.previewDistance)showPreview(dx<0?'left':'right',dx);else{preview=null;for(const side of ['left','right'])$(side+'-answer').classList.remove('selected');for(const b of BAR_DEFINITIONS)$('resource-'+b.key).classList.remove('affected');if(!reduced())cardEl.style.transform='translateX('+dx+'px)';}
+});
+function endPointer(e){const p=pointerState;if(!p||p.id!==e.pointerId)return;const should=p.drag&&Math.abs(p.dx)>=SWIPE_SETTINGS.commitDistance;pointerState=null;cardEl.classList.remove('dragging');if(cardEl.hasPointerCapture(e.pointerId))cardEl.releasePointerCapture(e.pointerId);if(should)commit(p.dx<0?'left':'right');else clearPreview();}
+cardEl.addEventListener('pointerup',endPointer);cardEl.addEventListener('pointercancel',()=>clearPreview());cardEl.addEventListener('lostpointercapture',()=>{if(pointerState)clearPreview();});
+document.addEventListener('pointerup',e=>{if(pointerState&&!pointerState.drag)clearPreview();});
+document.addEventListener('keydown',e=>{
+ if(e.repeat){if(['ArrowLeft','ArrowRight',' ','Enter'].includes(e.key))e.preventDefault();return;}
+ if(modal){
+  if(e.key==='Tab'){const focusable=[...$('dialog').querySelectorAll('button:not([disabled]),input:not([disabled])')];const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}}
+  if(e.key==='Escape'){e.preventDefault();if(modal==='transition')$('continue-button').click();else closeDialog();}
+  else if(modal==='transition'&&(e.key===' '||e.key==='Enter')){e.preventDefault();$('continue-button').click();}
+  return;
+ }
+ if(e.key.toLowerCase()==='m'){e.preventDefault();toggleSound();return;}
+ if(screen==='game'){
+  if(busy)return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const side=e.key==='ArrowLeft'?'left':'right';if(preview===side)commit(side);else showPreview(side);}
+  else if(e.key==='ArrowDown'||e.key==='Escape'){e.preventDefault();if(preview)clearPreview();else if(e.key==='Escape')pause();}
+  else if((e.key==='Enter'||e.key===' ')&&preview){e.preventDefault();commit(preview);}
+  else if(e.key.toLowerCase()==='p'){e.preventDefault();pause();}
+ }else if(screen==='menu'&&(e.key==='Enter'||e.key===' ')){if(document.activeElement?.tagName!=='BUTTON'){e.preventDefault();startGame();}}
+ else if(screen==='result'&&Date.now()>resultReadyAt){if(e.key==='Escape'){e.preventDefault();renderMenu();$('start-button').focus();}else if(e.key===' '&&document.activeElement?.tagName!=='BUTTON'){e.preventDefault();startGame();}}
+});
+renderSound();renderMenu();
+</script>
+</body></html>
